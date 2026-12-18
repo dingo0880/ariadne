@@ -1,0 +1,4 @@
+# Step 5 학습 도구. torch는 GPU용 빌드를 따로 설치한다 (run_pc_rl_setup.bat).
+-r requirements.txt
+stable-baselines3>=2.4
+sb3-contrib>=2.4

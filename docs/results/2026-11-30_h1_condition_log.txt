@@ -1,0 +1,21 @@
+기록할 판 200개, 프로세스 6개
+200/200 판, 1296초
+오래 걸린 판: h1_minefield/970017 795초
+오래 걸린 판: h1_minefield/970184 721초
+오래 걸린 판: h1_minefield/970097 639초
+오래 걸린 판: h1_minefield/970136 387초
+오래 걸린 판: h1_minefield/970032 343초
+오래 걸린 판: h1_minefield/970143 307초
+오래 걸린 판: h1_minefield/970088 170초
+오래 걸린 판: h1_minefield/970070 168초
+오래 걸린 판: h1_minefield/970031 93초
+오래 걸린 판: h1_minefield/970000 86초
+판정 1296 초
+h1_minefield random 성공 12/200 {'DEAD_INSTANT': 151, 'TIMEOUT': 37, 'SUCCESS': 12} {'marked_mine': 151}
+h1_minefield greedy 성공 78/200 {'DEAD_INSTANT': 122, 'SUCCESS': 78} {'marked_mine': 122}
+h1_minefield chain_d0 성공 104/200 {'DEAD_INSTANT': 83, 'TIMEOUT': 13, 'SUCCESS': 104} {'marked_mine': 83}
+h1_minefield chain_d1 성공 173/200 {'SUCCESS': 173, 'DEAD_INSTANT': 22, 'TIMEOUT': 5} {'marked_mine': 22}
+h1_minefield chain_d1t 성공 180/200 {'SUCCESS': 180, 'DEAD_INSTANT': 20} {'marked_mine': 20}
+h1_minefield d1t만 : d0만 = 76 : 0
+h1_minefield d1만 : d0만 = 70 : 1
+끝 1781 초

@@ -1,0 +1,184 @@
+# 화생방. 목표형, 야외 1칸 20m. 오염 지역을 지나 집결지(판 가장자리)까지 간다.
+# 보호장비는 처음부터 입고 출발한다. 입고 벗는 판단은 Step 5 이후다.
+# 모든 수치는 실험용 가정값이다. 난이도는 무작위와 신만 보고 맞춘다.
+
+mode: goal
+max_ticks: 620
+
+board:
+  size: 256
+  cell_m: 20.0
+  tick_s: 10.0       # 길 위에서 틱당 1칸이면 초속 2m
+
+terrain:
+  relief_m: 120.0
+  wavelength_m: 1800.0
+  octaves: 3
+  persistence: 0.45
+  water_frac: 0.07
+  forest_frac: 0.2
+  forest_wavelength_m: 900.0
+  road_spacing_m: 1800.0
+  height_norm_m: 120.0
+
+sight:
+  terrain_sight_m: 400.0
+  threat_detect_m: 60.0
+
+zone:
+  type: none
+
+goal:
+  edge_margin_m: 400.0
+
+spawn:
+  min_goal_distance_m: 2000.0
+  max_goal_distance_m: 2600.0
+  hazard_clearance_m: 100.0
+  require_solvable: true
+  max_tries: 30
+  max_rerolls: 5
+
+gear:
+  worn: true
+  field_damage_scale: 0.5   # 오염 피해 절반
+  speed_scale: 0.85         # 이동 15% 느림
+
+action:
+  reach_m: 640.0
+
+escape:
+  hop_ticks: 48
+
+score_map:
+  samples: 60
+  rounds: 3
+  keep_out_m: 400.0
+
+hazards:
+  - name: chemical
+    label: 화학 오염
+    visibility: HIDDEN
+    shape: FIELD
+    dynamics: SPREAD
+    damage: CUMULATIVE
+    onset: PRESENT
+    severity: 4
+    damage_per_tick: 10.0
+    sources_per_km2: 0.35
+    min_sources: 1
+    patch_radius_m: 240.0
+    detect_radius_m: 60.0
+    measure_noise: 0.02
+    spread:
+      rate: 0.3
+      decay: 0.004
+      wind_bias: 0.7
+      source_strength: 1.0
+      source_ticks: 120
+    placement:
+      type: score
+      weights: {choke: 1.0}
+      score_share: 0.8
+      min_gap_m: 800.0
+      keep_out_m: 400.0
+
+  - name: radiation
+    label: 방사능 오염
+    visibility: HIDDEN
+    shape: FIELD
+    dynamics: STATIC
+    damage: CUMULATIVE
+    onset: PRESENT
+    severity: 3
+    damage_per_tick: 5.0
+    sources_per_km2: 0.3
+    min_sources: 1
+    patch_radius_m: 300.0
+    detect_radius_m: 60.0
+    measure_noise: 0.02
+
+  - name: mine
+    label: 지뢰
+    visibility: HIDDEN
+    shape: POINT
+    dynamics: STATIC
+    damage: INSTANT_DEATH
+    onset: PRESENT
+    severity: 5
+    count_per_km2: 11.0
+    detect_radius_m: 20.0
+    detect_prob: 0.3
+    placement:
+      type: chokepoint_bands
+      bands: [5, 7]
+      band_length_m: 600.0
+      min_gap_m: 300.0
+      score_share: 0.8
+      angle_jitter_deg: 20.0
+      max_fill: 0.8
+      samples: 60
+      rounds: 3
+      keep_out_m: 400.0
+    prior_map:
+      prior_prob: 0.8
+      map_error_rate: 0.4
+      shift_share: 0.5
+      shift_cells: 2
+    belief:
+      neighbor_boost: 0.25
+      neighbor_radius_m: 40.0
+
+  - name: patrol
+    label: 숨은 적
+    visibility: HIDDEN
+    shape: POINT
+    dynamics: MOVE
+    damage: LETHAL_PROB
+    onset: PRESENT
+    severity: 4
+    profile: MID
+    range_m: 200.0
+    speed_mps: 1.4
+    death_prob: 0.005
+    count_per_km2: 0.6
+    detect_radius_m: 60.0
+    detect_prob: 0.5
+    track_decay: 0.92
+    hint: {radius_m: 300.0, prob: 0.2, noise_m: 60.0, blob_m: 60.0, value: 0.4}
+    placement:
+      type: score
+      weights: {cover: 0.5, high_ground: 0.5}
+      score_share: 0.8
+      min_gap_m: 400.0
+      keep_out_m: 400.0
+
+  - name: recon_drone
+    label: 정찰 드론
+    visibility: NEAR
+    shape: POINT
+    dynamics: MOVE
+    damage: MODIFIER
+    onset: PRESENT
+    severity: 3
+    viewer_height: AIR
+    range_m: 200.0
+    speed_mps: 10.0
+    count_per_km2: 0.25
+    detect_radius_m: 400.0
+    detect_prob: 0.5
+    track_decay: 0.8
+
+  - name: attack_drone
+    label: 공격 드론
+    visibility: HIDDEN
+    shape: POINT
+    dynamics: MOVE
+    damage: LETHAL_PROB
+    onset: TRIGGERED
+    severity: 4
+    viewer_height: AIR
+    range_m: 200.0           # 정찰 드론 시야 안만 공격한다
+    speed_mps: 10.0
+    spotter: recon_drone
+    death_prob: 0.004

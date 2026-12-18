@@ -1,0 +1,61 @@
+# 디버그 지뢰판 (L0). 엔진 확인용 판이다. 모든 수치는 실험용 가정값이다.
+
+mode: survival
+max_ticks: 20
+
+board:
+  size: 20
+  cell_m: 10.0
+
+terrain:
+  relief_m: 8.0
+  wavelength_m: 160.0
+  octaves: 2
+  persistence: 0.4
+  water_frac: 0.05
+  forest_frac: 0.12
+  forest_wavelength_m: 80.0
+  # 길 없음
+  road_spacing_m: 0.0
+  height_norm_m: 8.0
+
+sight:
+  terrain_sight_m: 100.0
+  threat_detect_m: 10.0
+
+zone:
+  type: circle
+  initial_radius_frac: 0.45   # 9칸
+  radius_ratio: 0.44          # 9칸 → 4칸
+  stages: 1
+  wait_ticks: 10
+  shrink_ticks: 10
+  outside_damage: [10.0]
+
+hazards:
+  - name: mine
+    label: 지뢰
+    visibility: HIDDEN
+    shape: POINT
+    dynamics: STATIC
+    damage: INSTANT_DEATH
+    onset: PRESENT
+    severity: 5
+    count_per_km2: 350.0      # 20×20판(0.04km²)에 14개
+    detect_radius_m: 10.0     # 맞닿은 칸
+    detect_prob: 0.3
+    spawn_clearance_m: 20.0
+    placement:
+      type: bands
+      bands: [1, 2]
+      approach_range: [0.35, 0.9]   # 출발지~마지막 원 중심 사이 어디를 가로지르나
+      angle_jitter_deg: 20.0
+      max_fill: 0.7                 # 띠마다 빈틈을 남긴다
+    prior_map:
+      prior_prob: 0.8
+      map_error_rate: 0.4
+      shift_share: 0.5        # 틀린 표시 중 어긋난 비율 (나머지는 빠짐)
+      shift_cells: 2
+    belief:
+      neighbor_boost: 0.25
+      neighbor_radius_m: 20.0

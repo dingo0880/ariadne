@@ -1,0 +1,135 @@
+scenario,seed,outcome,killer,ticks,reproduced,dead_tick,dead_end_before_end,window,clue_any,clue_strong,avoidable,avoidable_decisions,last_any_candidate_survives,avoid_evidence,greedy_would_survive,seconds
+retreat,2000000,DEAD_LETHAL,ambush,94,True,91,True,5,False,False,True,1,False,구분 안 됨,False,19.2
+retreat,2000001,DEAD_INSTANT,mine,60,True,,False,5,True,False,True,2,True,구분 안 됨;살 후보가 더 안전해 보임,False,18.3
+retreat,2000003,DEAD_LETHAL,ambush,160,True,,False,5,False,False,True,1,True,구분 안 됨,False,30.3
+retreat,2000004,DEAD_INSTANT,mine,56,True,,False,5,True,True,True,1,False,구분 안 됨,False,15.4
+retreat,2000005,DEAD_INSTANT,mine,48,True,,False,5,False,False,True,1,True,구분 안 됨,False,14.1
+retreat,2000006,DEAD_LETHAL,ambush,91,True,82,True,5,False,False,True,1,True,구분 안 됨,False,55.4
+retreat,2000009,DEAD_INSTANT,mine,185,True,,False,5,True,True,False,0,False,,False,5.9
+retreat,2000013,DEAD_LETHAL,attack_drone,167,True,,False,5,False,False,True,2,True,구분 안 됨,False,11.8
+retreat,2000015,DEAD_LETHAL,patrol,224,True,223,True,5,False,False,True,1,True,구분 안 됨,False,21.6
+retreat,2000017,DEAD_LETHAL,ambush,29,True,25,True,4,False,False,True,1,True,구분 안 됨,False,38.0
+retreat,2000020,DEAD_LETHAL,shelling,173,True,168,True,5,True,True,False,0,False,,False,18.7
+retreat,2000021,DEAD_INSTANT,mine,173,True,,False,5,True,True,False,0,False,,False,4.6
+retreat,2000027,DEAD_LETHAL,ambush,140,True,136,True,5,False,False,True,1,True,구분 안 됨,False,31.0
+retreat,2000028,DEAD_LETHAL,ambush,254,True,,False,5,False,False,True,1,True,살 후보가 더 안전해 보임,False,9.1
+retreat,2000031,DEAD_LETHAL,attack_drone,197,True,195,True,5,False,False,True,1,False,구분 안 됨,False,15.4
+retreat,2000034,DEAD_LETHAL,patrol,84,True,,False,5,False,False,True,1,True,구분 안 됨,False,14.5
+retreat,2000038,DEAD_INSTANT,mine,64,True,,False,5,True,True,True,2,True,구분 안 됨;살 후보가 더 안전해 보임,False,31.5
+retreat,2000040,DEAD_LETHAL,ambush,112,True,111,True,5,False,False,False,0,False,,False,18.6
+retreat,2000044,DEAD_INSTANT,mine,123,True,,False,5,False,False,True,1,True,구분 안 됨,False,22.1
+retreat,2000046,DEAD_LETHAL,attack_drone,93,True,91,True,5,False,False,True,3,False,고른 후보가 더 안전해 보임,False,18.0
+retreat,2000047,DEAD_INSTANT,mine,87,True,,False,5,False,False,True,1,True,구분 안 됨,False,20.4
+retreat,2000048,TIMEOUT,,560,True,492,True,5,,,True,1,True,고른 후보가 더 안전해 보임,False,26.9
+retreat,2000051,DEAD_LETHAL,shelling,422,True,413,True,5,False,False,True,1,True,살 후보가 더 안전해 보임,False,13.5
+retreat,2000052,DEAD_INSTANT,mine,116,True,,False,5,True,False,False,0,False,,False,9.7
+retreat,2000055,DEAD_INSTANT,mine,31,True,,False,4,False,False,True,1,True,구분 안 됨,False,40.6
+retreat,2000056,DEAD_LETHAL,attack_drone,221,True,216,True,5,False,False,True,1,False,구분 안 됨,False,7.3
+retreat,2000065,DEAD_INSTANT,mine,130,True,,False,5,True,False,True,3,True,살 후보가 더 안전해 보임,False,21.9
+retreat,2000068,DEAD_INSTANT,mine,154,True,,False,5,False,False,True,1,True,구분 안 됨,False,21.0
+retreat,2000069,DEAD_LETHAL,attack_drone,49,True,44,True,5,False,False,True,1,True,구분 안 됨,False,48.2
+retreat,2000070,DEAD_INSTANT,mine,177,True,,False,5,True,False,False,0,False,,False,25.8
+retreat,2000071,DEAD_LETHAL,attack_drone,96,True,91,True,5,False,False,True,2,False,구분 안 됨,False,12.6
+retreat,2000073,DEAD_LETHAL,patrol,50,True,45,True,5,True,True,True,1,True,구분 안 됨,False,27.5
+retreat,2000076,DEAD_LETHAL,ambush,51,True,,False,5,True,True,True,2,True,구분 안 됨,False,59.1
+retreat,2000078,DEAD_LETHAL,patrol,46,True,43,True,5,True,True,True,1,True,구분 안 됨,False,41.3
+retreat,2000081,DEAD_INSTANT,mine,189,True,,False,5,True,False,True,1,True,살 후보가 더 안전해 보임,False,20.3
+retreat,2000083,DEAD_LETHAL,patrol,125,True,,False,5,False,False,True,2,False,구분 안 됨,True,13.4
+retreat,2000087,DEAD_LETHAL,shelling,105,True,100,True,5,False,False,True,1,True,살 후보가 더 안전해 보임,False,24.7
+retreat,2000089,DEAD_INSTANT,mine,178,True,,False,5,True,False,True,1,True,살 후보가 더 안전해 보임,False,8.2
+retreat,2000092,DEAD_INSTANT,mine,270,True,,False,5,False,False,True,1,True,구분 안 됨,True,16.5
+retreat,2000096,DEAD_INSTANT,mine,61,True,,False,5,True,False,True,1,True,구분 안 됨,False,36.9
+radiation,2000002,DEAD_HAZARD,,179,True,175,True,5,True,False,True,1,True,살 후보가 더 안전해 보임,False,17.3
+radiation,2000003,DEAD_HAZARD,,59,True,54,True,5,True,True,True,2,True,구분 안 됨;살 후보가 더 안전해 보임,False,2.9
+radiation,2000005,DEAD_HAZARD,,44,True,39,True,5,True,True,True,2,True,구분 안 됨;살 후보가 더 안전해 보임,False,3.5
+radiation,2000006,DEAD_HAZARD,,75,True,71,True,5,True,False,False,0,False,,False,5.3
+radiation,2000009,DEAD_HAZARD,,59,True,55,True,5,True,True,False,0,False,,False,110.2
+radiation,2000010,DEAD_HAZARD,,140,True,135,True,5,True,False,False,0,False,,False,3.6
+radiation,2000012,DEAD_HAZARD,,164,True,158,True,5,True,True,False,0,False,,False,4.6
+radiation,2000013,DEAD_HAZARD,,88,True,83,True,5,True,True,False,0,False,,False,10.5
+radiation,2000017,DEAD_HAZARD,,54,True,50,True,5,True,True,True,1,True,살 후보가 더 안전해 보임,False,3.1
+radiation,2000019,DEAD_HAZARD,,39,True,32,True,5,True,True,True,1,True,살 후보가 더 안전해 보임,True,27.7
+radiation,2000020,DEAD_HAZARD,,47,True,42,True,5,True,True,True,1,True,살 후보가 더 안전해 보임,False,7.1
+radiation,2000022,DEAD_HAZARD,,215,True,,False,5,True,False,True,1,True,살 후보가 더 안전해 보임,False,5.2
+radiation,2000023,DEAD_HAZARD,,180,True,163,True,5,True,False,True,1,True,살 후보가 더 안전해 보임,False,1184.5
+radiation,2000028,DEAD_HAZARD,,186,True,181,True,5,True,False,False,0,False,,False,11.4
+radiation,2000033,DEAD_HAZARD,,117,True,114,True,5,True,False,True,1,True,구분 안 됨,False,8.9
+radiation,2000034,DEAD_HAZARD,,85,True,81,True,5,True,True,True,1,False,살 후보가 더 안전해 보임,False,3.8
+radiation,2000036,DEAD_HAZARD,,134,True,130,True,5,True,False,True,1,True,구분 안 됨,False,4.2
+radiation,2000038,DEAD_HAZARD,,112,True,110,True,5,True,False,True,1,True,살 후보가 더 안전해 보임,False,38.6
+radiation,2000040,DEAD_HAZARD,,188,True,180,True,5,True,False,True,1,True,살 후보가 더 안전해 보임,False,4.8
+radiation,2000041,DEAD_HAZARD,,174,True,168,True,5,True,False,True,2,True,구분 안 됨;살 후보가 더 안전해 보임,False,4.3
+radiation,2000045,DEAD_HAZARD,,71,True,67,True,5,True,True,True,1,True,구분 안 됨,False,10.3
+radiation,2000046,DEAD_HAZARD,,58,True,54,True,5,True,True,False,0,False,,False,5.9
+radiation,2000048,DEAD_HAZARD,,114,True,105,True,5,True,False,False,0,False,,False,4.5
+radiation,2000049,DEAD_HAZARD,,161,True,160,True,5,True,False,True,2,True,살 후보가 더 안전해 보임,False,4.5
+radiation,2000050,DEAD_HAZARD,,49,True,45,True,5,True,True,True,1,True,살 후보가 더 안전해 보임,False,29.0
+radiation,2000053,DEAD_HAZARD,,97,True,95,True,5,True,False,True,1,True,구분 안 됨,False,20.3
+radiation,2000054,DEAD_HAZARD,,48,True,45,True,5,True,True,True,1,True,구분 안 됨,True,3.2
+radiation,2000057,DEAD_HAZARD,,75,True,70,True,5,True,True,True,1,True,살 후보가 더 안전해 보임,True,4.9
+radiation,2000059,DEAD_HAZARD,,68,True,62,True,5,True,True,False,0,False,,False,7.5
+radiation,2000064,DEAD_HAZARD,,127,True,121,True,5,True,False,True,1,True,살 후보가 더 안전해 보임,False,416.2
+radiation,2000065,DEAD_HAZARD,,167,True,163,True,5,True,True,False,0,False,,False,9.1
+radiation,2000066,DEAD_HAZARD,,471,True,462,True,5,True,False,False,0,False,,False,18.7
+radiation,2000071,DEAD_HAZARD,,80,True,77,True,5,True,False,True,1,True,살 후보가 더 안전해 보임,False,10.9
+radiation,2000072,DEAD_HAZARD,,108,True,102,True,5,True,True,True,1,True,살 후보가 더 안전해 보임,False,5.3
+radiation,2000073,DEAD_HAZARD,,289,True,135,True,5,True,False,True,1,True,살 후보가 더 안전해 보임,False,1643.1
+radiation,2000076,DEAD_HAZARD,,88,True,83,True,5,True,True,True,1,True,살 후보가 더 안전해 보임,False,3.5
+radiation,2000077,DEAD_HAZARD,,128,True,125,True,5,True,False,True,1,True,살 후보가 더 안전해 보임,False,6.6
+radiation,2000079,DEAD_HAZARD,,71,True,66,True,5,True,True,True,1,True,살 후보가 더 안전해 보임,False,7.8
+radiation,2000080,DEAD_HAZARD,,75,True,67,True,5,True,True,True,1,True,살 후보가 더 안전해 보임,False,365.3
+radiation,2000081,DEAD_HAZARD,,138,True,133,True,5,True,True,True,1,False,살 후보가 더 안전해 보임,False,3.7
+radiation,2000082,DEAD_HAZARD,,98,True,93,True,5,True,True,True,1,True,살 후보가 더 안전해 보임,True,7.0
+radiation,2000083,DEAD_HAZARD,,73,True,68,True,5,True,True,True,1,True,살 후보가 더 안전해 보임,False,4.5
+radiation,2000086,DEAD_HAZARD,,69,True,60,True,5,True,False,True,1,True,구분 안 됨,False,56.8
+radiation,2000087,DEAD_HAZARD,,350,True,341,True,5,True,False,True,1,False,구분 안 됨,False,5.9
+radiation,2000088,DEAD_HAZARD,,127,True,123,True,5,True,False,True,1,True,살 후보가 더 안전해 보임,False,6.4
+radiation,2000089,DEAD_HAZARD,,172,True,167,True,5,True,False,True,1,True,살 후보가 더 안전해 보임,False,16.1
+radiation,2000093,DEAD_HAZARD,,171,True,167,True,5,True,True,True,1,True,살 후보가 더 안전해 보임,False,4.0
+radiation,2000096,DEAD_HAZARD,,193,True,191,True,5,True,False,True,2,True,살 후보가 더 안전해 보임,False,12.6
+radiation,2000098,DEAD_HAZARD,,121,True,119,True,5,True,False,True,1,True,구분 안 됨,False,13.0
+radiation,2000099,DEAD_HAZARD,,292,True,289,True,5,True,False,True,1,True,살 후보가 더 안전해 보임,False,5.1
+cqb,2000002,DEAD_LETHAL,patrol,45,True,,False,5,False,False,True,1,True,구분 안 됨,False,0.6
+cqb,2000004,DEAD_LETHAL,patrol,79,True,,False,5,True,True,True,1,True,구분 안 됨,False,1.1
+cqb,2000013,DEAD_LETHAL,room_enemy,26,True,25,True,4,True,True,False,0,False,,False,0.7
+cqb,2000014,DEAD_LETHAL,room_enemy,124,True,,False,5,False,False,False,0,False,,False,0.8
+cqb,2000017,TIMEOUT,,240,True,166,True,5,,,False,0,False,,False,5.0
+cqb,2000022,DEAD_LETHAL,room_enemy,113,True,,False,5,True,False,True,1,True,살 후보가 더 안전해 보임,False,1.2
+cqb,2000024,DEAD_LETHAL,patrol,88,True,,False,5,False,False,True,1,True,고른 후보가 더 안전해 보임,False,0.6
+cqb,2000028,DEAD_LETHAL,patrol,75,True,,False,5,False,False,True,1,True,구분 안 됨,True,0.9
+cqb,2000029,DEAD_LETHAL,patrol,152,True,,False,5,False,False,True,1,True,구분 안 됨,False,0.6
+cqb,2000032,DEAD_LETHAL,patrol,38,True,37,True,5,True,True,True,2,False,구분 안 됨;살 후보가 더 안전해 보임,False,0.6
+cqb,2000034,DEAD_LETHAL,patrol,18,True,17,True,4,True,True,False,0,False,,False,0.5
+cqb,2000036,DEAD_LETHAL,patrol,57,True,56,True,5,False,False,False,0,False,,False,2.7
+cqb,2000040,DEAD_LETHAL,room_enemy,145,True,,False,5,True,True,False,0,False,,False,3.8
+cqb,2000041,TIMEOUT,,240,True,147,True,5,,,True,1,True,구분 안 됨,False,6.7
+cqb,2000042,DEAD_LETHAL,patrol,71,True,69,True,5,True,True,False,0,False,,False,2.0
+cqb,2000043,DEAD_LETHAL,patrol,43,True,,False,5,True,True,True,1,True,구분 안 됨,False,3.2
+cqb,2000044,DEAD_LETHAL,room_enemy,67,True,,False,5,False,False,True,1,True,구분 안 됨,False,0.4
+cqb,2000045,DEAD_LETHAL,room_enemy,151,True,,False,5,False,False,True,1,True,구분 안 됨,False,0.9
+cqb,2000046,DEAD_LETHAL,room_enemy,35,True,,False,5,True,True,False,0,False,,False,2.7
+cqb,2000047,DEAD_LETHAL,patrol,74,True,72,True,5,False,False,False,0,False,,False,3.6
+cqb,2000048,DEAD_LETHAL,patrol,48,True,,False,5,True,True,False,0,False,,False,2.1
+cqb,2000049,DEAD_LETHAL,room_enemy,84,True,,False,5,False,False,True,2,True,구분 안 됨,True,1.0
+cqb,2000059,TIMEOUT,,240,True,211,True,5,,,True,1,True,살 후보가 더 안전해 보임,False,1.8
+cqb,2000061,DEAD_LETHAL,room_enemy,36,True,33,True,5,True,True,False,0,False,,False,2.4
+cqb,2000062,DEAD_LETHAL,patrol,44,True,43,True,5,False,False,False,0,False,,False,2.4
+cqb,2000064,TIMEOUT,,240,True,219,True,5,,,True,1,True,살 후보가 더 안전해 보임,False,1.5
+cqb,2000065,DEAD_LETHAL,patrol,80,True,79,True,5,True,True,False,0,False,,False,1.0
+cqb,2000067,DEAD_LETHAL,room_enemy,77,True,76,True,5,True,True,False,0,False,,False,3.6
+cqb,2000068,DEAD_LETHAL,room_enemy,132,True,,False,5,True,True,False,0,False,,False,1.8
+cqb,2000069,DEAD_LETHAL,patrol,45,True,44,True,5,True,True,True,1,False,살 후보가 더 안전해 보임,False,2.7
+cqb,2000071,DEAD_LETHAL,patrol,38,True,37,True,5,False,False,True,1,True,구분 안 됨,False,1.4
+cqb,2000072,DEAD_LETHAL,patrol,49,True,,False,5,True,True,False,0,False,,False,0.3
+cqb,2000074,DEAD_LETHAL,patrol,42,True,41,True,5,False,False,False,0,False,,False,1.3
+cqb,2000076,DEAD_LETHAL,patrol,35,True,,False,5,False,False,False,0,False,,False,1.6
+cqb,2000079,DEAD_LETHAL,patrol,41,True,40,True,5,True,True,False,0,False,,False,1.8
+cqb,2000081,DEAD_LETHAL,patrol,19,True,18,True,3,True,True,False,0,False,,False,1.2
+cqb,2000082,DEAD_LETHAL,room_enemy,70,True,,False,5,True,True,False,0,False,,False,0.7
+cqb,2000084,DEAD_LETHAL,patrol,23,True,,False,3,False,False,True,1,True,구분 안 됨,False,0.8
+cqb,2000086,DEAD_LETHAL,patrol,68,True,67,True,5,True,True,False,0,False,,False,2.6
+cqb,2000088,DEAD_LETHAL,patrol,17,True,,False,3,True,False,False,0,False,,False,1.2
+cqb,2000090,DEAD_LETHAL,room_enemy,85,True,84,True,5,True,True,False,0,False,,False,3.6
+cqb,2000092,DEAD_LETHAL,patrol,114,True,,False,5,False,False,False,0,False,,False,1.5
+cqb,2000093,DEAD_LETHAL,patrol,137,True,136,True,5,True,True,False,0,False,,False,3.7
+cqb,2000098,DEAD_LETHAL,patrol,136,True,135,True,5,False,False,True,1,True,구분 안 됨,False,1.7

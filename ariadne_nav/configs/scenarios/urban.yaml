@@ -1,0 +1,203 @@
+# 시가전. 목표형, 도시 1칸 3m. 시내를 지나 집결지(판 가장자리)까지 간다.
+# 민간인 대피 조건은 아직 없다. 지금은 병력 이동 조건뿐이다.
+# 모든 수치는 실험용 가정값이다. 난이도는 무작위와 신만 보고 맞춘다.
+
+mode: goal
+max_ticks: 560
+
+board:
+  generator: urban
+  size: 256
+  cell_m: 3.0
+  tick_s: 1.5        # 길 위에서 틱당 1칸이면 초속 2m
+
+terrain:
+  relief_m: 8.0
+  wavelength_m: 700.0
+  octaves: 2
+  persistence: 0.45
+  height_norm_m: 60.0
+
+city:
+  block_m: [60, 120]       # 구획 크기
+  main_road_m: 15.0
+  side_road_m: 9.0
+  main_road_depth: 2       # 판을 가르는 앞쪽 몇 번이 큰길인가
+  lot_m: [12, 30]          # 필지 크기
+  alley_m: 3.0
+  alley_share: 0.5         # 필지 사이에 골목이 날 비율. 나머지는 건물이 맞붙는다
+  building_share: 0.85     # 필지 중 건물이 서는 비율
+  plaza_share: 0.08        # 구획 전체가 빈터인 비율
+  height_m: [6.0, 18.0]
+  tall_share: 0.1          # 높은 건물 비율
+  tall_height_m: [30.0, 60.0]
+
+sight:
+  terrain_sight_m: 90.0
+  threat_detect_m: 24.0
+
+zone:
+  type: none
+
+goal:
+  edge_margin_m: 60.0
+
+spawn:
+  min_goal_distance_m: 300.0
+  max_goal_distance_m: 420.0
+  hazard_clearance_m: 18.0
+  require_solvable: true
+  max_tries: 30
+  max_rerolls: 5
+
+action:
+  reach_m: 96.0
+
+escape:
+  hop_ticks: 48
+
+score_map:
+  samples: 60
+  rounds: 3
+  keep_out_m: 60.0
+
+hazards:
+  - name: ied
+    label: 폭발물
+    visibility: HIDDEN
+    shape: POINT
+    dynamics: STATIC
+    damage: INSTANT_DEATH
+    onset: PRESENT
+    severity: 5
+    count_per_km2: 140.0
+    detect_radius_m: 3.0      # 맞닿은 칸
+    detect_prob: 0.3
+    placement:
+      type: score
+      weights: {door: 0.05, junction: 0.5, choke: 3.0}
+      score_share: 0.8
+      min_gap_m: 12.0
+      keep_out_m: 60.0
+    prior_map:
+      prior_prob: 0.8
+      map_error_rate: 0.4
+      shift_share: 0.5
+      shift_cells: 2
+    belief:
+      neighbor_boost: 0.25
+      neighbor_radius_m: 6.0
+
+  - name: rubble
+    label: 잔해
+    visibility: NEAR
+    shape: POINT
+    dynamics: STATIC
+    damage: BLOCK
+    onset: PRESENT
+    severity: 1
+    count_per_km2: 40.0       # 더미 수. 더미마다 길 폭만큼 칸을 막는다
+    detect_radius_m: 24.0
+    placement:
+      type: street_cuts
+      max_width_m: 18.0
+      weights: {choke: 1.0}
+      score_share: 0.8
+      min_gap_m: 30.0
+      keep_out_m: 60.0
+
+  - name: corner_enemy
+    label: 모퉁이 적
+    visibility: HIDDEN
+    shape: POINT
+    dynamics: STATIC
+    damage: LETHAL_PROB
+    onset: PRESENT
+    severity: 4
+    profile: CLOSE
+    range_m: 40.0
+    death_prob: 0.04
+    count_per_km2: 25.0
+    detect_radius_m: 24.0
+    detect_prob: 0.5
+    hint: {radius_m: 60.0, prob: 0.15, noise_m: 12.0, blob_m: 12.0, value: 0.45}
+    placement:
+      type: score
+      weights: {corner: 0.6, indoor: 0.4}
+      score_share: 0.8
+      min_gap_m: 45.0
+      keep_out_m: 60.0
+
+  - name: patrol
+    label: 숨은 적
+    visibility: HIDDEN
+    shape: POINT
+    dynamics: MOVE
+    damage: LETHAL_PROB
+    onset: PRESENT
+    severity: 4
+    profile: CLOSE
+    range_m: 40.0
+    speed_mps: 1.4            # 길 위 에이전트 속도의 0.7배
+    death_prob: 0.03
+    count_per_km2: 12.0
+    detect_radius_m: 24.0
+    detect_prob: 0.5
+    track_decay: 0.92
+    hint: {radius_m: 60.0, prob: 0.2, noise_m: 12.0, blob_m: 12.0, value: 0.4}
+    placement:
+      type: score
+      weights: {choke: 0.5, cover: 0.5}
+      score_share: 0.8
+      min_gap_m: 60.0
+      keep_out_m: 60.0
+
+  - name: sniper
+    label: 높은 곳 감시
+    visibility: HIDDEN
+    shape: POINT
+    dynamics: STATIC
+    damage: LETHAL_PROB
+    onset: PRESENT
+    severity: 4
+    viewer_height: HIGH
+    range_m: 150.0
+    death_prob: 0.01
+    count_per_km2: 5.0
+    detect_radius_m: 24.0
+    detect_prob: 0.5
+    hint: {radius_m: 120.0, prob: 0.1, noise_m: 24.0, blob_m: 24.0, value: 0.4}
+    placement:
+      type: rooftop
+      min_height_m: 30.0
+      min_gap_m: 120.0
+
+  - name: recon_drone
+    label: 정찰 드론
+    visibility: NEAR
+    shape: POINT
+    dynamics: MOVE
+    damage: MODIFIER
+    onset: PRESENT
+    severity: 3
+    viewer_height: AIR
+    range_m: 40.0
+    speed_mps: 10.0           # 쫓아오지 않으므로 적 속도 상한을 적용하지 않는다
+    count_per_km2: 4.0
+    detect_radius_m: 90.0
+    detect_prob: 0.5
+    track_decay: 0.8
+
+  - name: attack_drone
+    label: 공격 드론
+    visibility: HIDDEN
+    shape: POINT
+    dynamics: MOVE
+    damage: LETHAL_PROB
+    onset: TRIGGERED
+    severity: 4
+    viewer_height: AIR
+    range_m: 40.0            # 정찰 드론 시야 안만 공격한다
+    speed_mps: 10.0
+    spotter: recon_drone
+    death_prob: 0.01

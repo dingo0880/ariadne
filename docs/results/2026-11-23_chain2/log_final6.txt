@@ -1,0 +1,11 @@
+fire greedy 940000 56 / 100 123s
+fire greedy 940100 56 / 100 166s
+fire escape_v2_k1 940000 57 / 100 130s
+fire escape_v2_k1 940100 53 / 100 169s
+fire escape_v4 940000 59 / 100 126s
+fire escape_v4 940100 55 / 100 167s
+fire chain_d0 940000 55 / 100 126s
+fire chain_d0 940100 57 / 100 156s
+fire chain_d1 940000 59 / 100 126s
+fire chain_d1 940100 58 / 100 159s
+LANE_DONE

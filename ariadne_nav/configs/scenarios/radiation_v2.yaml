@@ -1,0 +1,166 @@
+# radiation_v2: radiation에 고지대 감시 요소를 더한 판 (11/29 사용자 결정, CLAUDE.md 13장 "요소를 더한 v2 판").
+# ① 고지대 감시(overwatch): 규칙이 쓰지 않는 성분(위협의 높이·시야, 지형 규칙성)이 생존을 가르게 한다.
+# ② 보이는 위험 띠는 개발 시드 점검에서 H1 판단을 가르지 못해 뺐다 (11/29, PROGRESS.md).
+# 나머지는 원래 판과 같다. 모든 수치는 실험용 가정값이고 난이도는 무작위와 신만 보고 맞춘다.
+
+mode: goal
+max_ticks: 560
+board:
+  generator: urban
+  size: 256
+  cell_m: 10.0
+  tick_s: 5.0
+terrain:
+  relief_m: 20.0
+  wavelength_m: 2000.0
+  octaves: 2
+  persistence: 0.45
+  height_norm_m: 60.0
+city:
+  block_m:
+  - 200
+  - 400
+  main_road_m: 30.0
+  side_road_m: 20.0
+  main_road_depth: 2
+  lot_m:
+  - 40
+  - 100
+  alley_m: 10.0
+  alley_share: 0.5
+  building_share: 0.85
+  plaza_share: 0.08
+  height_m:
+  - 6.0
+  - 18.0
+  tall_share: 0.1
+  tall_height_m:
+  - 30.0
+  - 60.0
+sight:
+  terrain_sight_m: 200.0
+  threat_detect_m: 40.0
+zone:
+  type: none
+goal:
+  edge_margin_m: 200.0
+spawn:
+  min_goal_distance_m: 1000.0
+  max_goal_distance_m: 1400.0
+  hazard_clearance_m: 60.0
+  require_solvable: true
+  max_tries: 30
+  max_rerolls: 5
+action:
+  reach_m: 320.0
+escape:
+  hop_ticks: 48
+score_map:
+  samples: 60
+  rounds: 3
+  keep_out_m: 200.0
+hazards:
+- name: fallout
+  label: 낙진
+  visibility: HIDDEN
+  shape: FIELD
+  dynamics: SPREAD
+  damage: CUMULATIVE
+  onset: PRESENT
+  severity: 3
+  damage_per_tick: 6.0
+  sources_per_km2: 0.8
+  min_sources: 1
+  patch_radius_m: 150.0
+  detect_radius_m: 40.0
+  measure_noise: 0.02
+  spread:
+    rate: 0.3
+    decay: 0.004
+    wind_bias: 0.7
+    source_strength: 1.0
+    source_ticks: 120
+  placement:
+    type: score
+    weights:
+      choke: 1.0
+    score_share: 0.8
+    min_gap_m: 400.0
+    keep_out_m: 200.0
+- name: hot_zone
+  label: 고선량 구역
+  visibility: HIDDEN
+  shape: FIELD
+  dynamics: SCHEDULED
+  damage: CUMULATIVE
+  onset: PRESENT
+  severity: 4
+  damage_per_tick: 12.0
+  half_life_ticks: 300.0
+  sources_per_km2: 1.0
+  min_sources: 1
+  patch_radius_m: 150.0
+  detect_radius_m: 40.0
+  measure_noise: 0.02
+  placement:
+    type: score
+    weights:
+      choke: 1.0
+    score_share: 0.8
+    min_gap_m: 400.0
+    keep_out_m: 200.0
+- name: fire
+  label: 2차 화재
+  color: '#C8201F'
+  visibility: VISIBLE
+  shape: FIELD
+  dynamics: SPREAD
+  damage: CUMULATIVE
+  onset: PRESENT
+  severity: 4
+  damage_per_tick: 15.0
+  sources_per_km2: 1.0
+  min_sources: 1
+  patch_radius_m: 30.0
+  spread:
+    rate: 0.2
+    decay: 0.01
+    wind_bias: 0.3
+    source_strength: 1.0
+    source_ticks: 560
+- name: rubble
+  label: 잔해
+  visibility: NEAR
+  shape: POINT
+  dynamics: STATIC
+  damage: BLOCK
+  onset: PRESENT
+  severity: 1
+  count_per_km2: 8.0
+  detect_radius_m: 40.0
+  placement:
+    type: street_cuts
+    max_width_m: 40.0
+    weights:
+      choke: 1.0
+    score_share: 0.8
+    min_gap_m: 100.0
+    keep_out_m: 200.0
+- name: overwatch
+  label: 고지대 감시
+  visibility: HIDDEN
+  shape: POINT
+  dynamics: STATIC
+  damage: LETHAL_PROB
+  onset: PRESENT
+  severity: 4
+  viewer_height: HIGH
+  range_m: 300.0
+  death_prob: 0.01
+  count_per_km2: 0.6
+  detect_radius_m: 40.0
+  detect_prob: 0.5
+  placement:
+    type: rooftop
+    min_height_m: 20.0
+    min_gap_m: 600.0

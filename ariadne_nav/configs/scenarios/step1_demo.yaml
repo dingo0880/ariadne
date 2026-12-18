@@ -1,0 +1,88 @@
+# Step 1 엔진 확인용 판. 연구 시나리오가 아니고 학습·평가에 쓰지 않는다.
+
+mode: survival
+max_ticks: 400
+
+board:
+  size: 64
+  cell_m: 10.0
+
+terrain:
+  relief_m: 60.0
+  wavelength_m: 900.0
+  octaves: 3
+  persistence: 0.45
+  water_frac: 0.085
+  forest_frac: 0.18
+  forest_wavelength_m: 500.0
+  road_spacing_m: 1000.0
+  height_norm_m: 60.0
+
+sight:
+  terrain_sight_m: 200.0
+
+zone:
+  type: circle
+  initial_radius_frac: 0.48
+  radius_ratio: 0.6
+  stages: 3
+  wait_ticks: 40
+  shrink_ticks: 30
+  outside_damage: [1.0, 2.0, 4.0]
+
+hazards:
+  - name: mine
+    label: 지뢰
+    visibility: HIDDEN
+    shape: POINT
+    dynamics: STATIC
+    damage: INSTANT_DEATH
+    onset: PRESENT
+    severity: 5
+    count_per_km2: 12.0
+    detect_radius_m: 15.0
+    detect_prob: 0.3
+    spawn_clearance_m: 40.0
+
+  - name: hidden_gas
+    label: 가스
+    visibility: HIDDEN
+    shape: FIELD
+    dynamics: SPREAD
+    damage: CUMULATIVE
+    onset: PRESENT
+    severity: 3
+    sources_per_km2: 1.5
+    min_sources: 1
+    damage_per_tick: 3.0
+    detect_radius_m: 30.0
+    detect_prob: 1.0
+    measure_noise: 0.02
+    spawn_clearance_m: 80.0
+    spread:
+      rate: 0.35
+      decay: 0.005
+      wind_bias: 0.6
+      source_strength: 1.0
+      source_ticks: 40
+
+  - name: fire
+    label: 불
+    visibility: VISIBLE
+    shape: FIELD
+    dynamics: SPREAD
+    damage: CUMULATIVE
+    onset: PRESENT
+    severity: 4
+    sources_per_km2: 1.0
+    min_sources: 1
+    damage_per_tick: 8.0
+    detect_prob: 1.0
+    measure_noise: 0.0
+    spawn_clearance_m: 80.0
+    spread:
+      rate: 0.3
+      decay: 0.002
+      wind_bias: 0.4
+      source_strength: 1.0
+      source_ticks: 400

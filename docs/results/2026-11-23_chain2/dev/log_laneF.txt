@@ -1,0 +1,13 @@
+cbrn escape_v4 26 / 50 538s
+retreat escape_v4 27 / 50 515s
+urban escape_v4 26 / 50 332s
+radiation escape_v4 32 / 50 367s
+fire escape_v4 22 / 50 32s
+cqb escape_v4 32 / 50 14s
+cbrn escape_v4 26 / 50 551s
+retreat escape_v4 24 / 50 489s
+urban escape_v4 24 / 50 296s
+radiation escape_v4 32 / 50 385s
+fire escape_v4 24 / 50 41s
+cqb escape_v4 28 / 50 14s
+LANE_DONE

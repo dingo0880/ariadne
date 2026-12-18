@@ -1,0 +1,224 @@
+{
+ "시드 0": {
+  "boards": 300,
+  "gained": 11,
+  "lost": 6,
+  "net": 5,
+  "B_success": 140,
+  "V_success": 145,
+  "d_success": 5,
+  "B_death": 133,
+  "V_death": 125,
+  "d_death": -8,
+  "B_timeout": 27,
+  "V_timeout": 30,
+  "d_timeout": 3,
+  "triggered_boards": 83,
+  "overridden_boards": 77,
+  "overrides": 387,
+  "B_death_to": {
+   "DEAD_INSTANT": 25,
+   "DEAD_LETHAL": 72,
+   "DEAD_HAZARD": 25,
+   "SUCCESS": 8,
+   "TIMEOUT": 3
+  },
+  "B_success_to": {
+   "SUCCESS": 134,
+   "DEAD_HAZARD": 3,
+   "TIMEOUT": 3
+  },
+  "paired": "+1.7% [-1.0%, +4.4%] p=0.332",
+  "loop_B": 0.1027,
+  "loop_V": 0.1077,
+  "순이득 > 0이고 사망 ≤ B": true
+ },
+ "시드 1": {
+  "boards": 300,
+  "gained": 10,
+  "lost": 6,
+  "net": 4,
+  "B_success": 140,
+  "V_success": 144,
+  "d_success": 4,
+  "B_death": 120,
+  "V_death": 108,
+  "d_death": -12,
+  "B_timeout": 40,
+  "V_timeout": 48,
+  "d_timeout": 8,
+  "triggered_boards": 80,
+  "overridden_boards": 76,
+  "overrides": 383,
+  "B_death_to": {
+   "DEAD_LETHAL": 67,
+   "DEAD_INSTANT": 23,
+   "SUCCESS": 7,
+   "TIMEOUT": 5,
+   "DEAD_HAZARD": 18
+  },
+  "B_success_to": {
+   "SUCCESS": 134,
+   "TIMEOUT": 6
+  },
+  "paired": "+1.3% [-1.3%, +3.9%] p=0.454",
+  "loop_B": 0.1357,
+  "loop_V": 0.147,
+  "순이득 > 0이고 사망 ≤ B": true
+ },
+ "시드 2": {
+  "boards": 300,
+  "gained": 7,
+  "lost": 6,
+  "net": 1,
+  "B_success": 109,
+  "V_success": 110,
+  "d_success": 1,
+  "B_death": 116,
+  "V_death": 106,
+  "d_death": -10,
+  "B_timeout": 75,
+  "V_timeout": 84,
+  "d_timeout": 9,
+  "triggered_boards": 80,
+  "overridden_boards": 78,
+  "overrides": 340,
+  "B_death_to": {
+   "DEAD_LETHAL": 68,
+   "DEAD_INSTANT": 15,
+   "DEAD_HAZARD": 19,
+   "SUCCESS": 3,
+   "TIMEOUT": 11
+  },
+  "B_success_to": {
+   "SUCCESS": 103,
+   "DEAD_HAZARD": 2,
+   "TIMEOUT": 4
+  },
+  "paired": "+0.3% [-2.0%, +2.7%] p=1.000",
+  "loop_B": 0.1968,
+  "loop_V": 0.216,
+  "순이득 > 0이고 사망 ≤ B": true
+ },
+ "세 시드 합": {
+  "boards": 900,
+  "gained": 28,
+  "lost": 18,
+  "net": 10,
+  "B_success": 389,
+  "V_success": 399,
+  "d_success": 10,
+  "B_death": 369,
+  "V_death": 339,
+  "d_death": -30,
+  "B_timeout": 142,
+  "V_timeout": 162,
+  "d_timeout": 20,
+  "triggered_boards": 243,
+  "overridden_boards": 231,
+  "overrides": 1110,
+  "B_death_to": {
+   "DEAD_INSTANT": 63,
+   "DEAD_LETHAL": 207,
+   "DEAD_HAZARD": 62,
+   "SUCCESS": 18,
+   "TIMEOUT": 19
+  },
+  "B_success_to": {
+   "SUCCESS": 371,
+   "DEAD_HAZARD": 5,
+   "TIMEOUT": 13
+  },
+  "paired": "+1.1% [-0.4%, +2.6%] p=0.184",
+  "loop_B": 0.1451,
+  "loop_V": 0.1569
+ },
+ "후퇴/전진": {
+  "boards": 300,
+  "gained": 0,
+  "lost": 0,
+  "net": 0,
+  "B_success": 134,
+  "V_success": 134,
+  "d_success": 0,
+  "B_death": 142,
+  "V_death": 142,
+  "d_death": 0,
+  "B_timeout": 24,
+  "V_timeout": 24,
+  "d_timeout": 0,
+  "triggered_boards": 0,
+  "overridden_boards": 0,
+  "overrides": 0,
+  "B_death_to": {
+   "DEAD_INSTANT": 63,
+   "DEAD_LETHAL": 79
+  },
+  "B_success_to": {
+   "SUCCESS": 134
+  },
+  "paired": "+0.0% [+0.0%, +0.0%] p=1.000",
+  "loop_B": 0.107,
+  "loop_V": 0.107
+ },
+ "방사능": {
+  "boards": 300,
+  "gained": 28,
+  "lost": 18,
+  "net": 10,
+  "B_success": 114,
+  "V_success": 124,
+  "d_success": 10,
+  "B_death": 99,
+  "V_death": 69,
+  "d_death": -30,
+  "B_timeout": 87,
+  "V_timeout": 107,
+  "d_timeout": 20,
+  "triggered_boards": 243,
+  "overridden_boards": 231,
+  "overrides": 1110,
+  "B_death_to": {
+   "DEAD_HAZARD": 62,
+   "SUCCESS": 18,
+   "TIMEOUT": 19
+  },
+  "B_success_to": {
+   "SUCCESS": 96,
+   "DEAD_HAZARD": 5,
+   "TIMEOUT": 13
+  },
+  "paired": "+3.3% [-1.1%, +7.7%] p=0.184",
+  "loop_B": 0.256,
+  "loop_V": 0.2917
+ },
+ "CQB": {
+  "boards": 300,
+  "gained": 0,
+  "lost": 0,
+  "net": 0,
+  "B_success": 141,
+  "V_success": 141,
+  "d_success": 0,
+  "B_death": 128,
+  "V_death": 128,
+  "d_death": 0,
+  "B_timeout": 31,
+  "V_timeout": 31,
+  "d_timeout": 0,
+  "triggered_boards": 0,
+  "overridden_boards": 0,
+  "overrides": 0,
+  "B_death_to": {
+   "DEAD_LETHAL": 128
+  },
+  "B_success_to": {
+   "SUCCESS": 141
+  },
+  "paired": "+0.0% [+0.0%, +0.0%] p=1.000",
+  "loop_B": 0.0722,
+  "loop_V": 0.0722
+ },
+ "조건을 만족한 시드 수": 3,
+ "판정": "여러 시드에서 얻은 성공이 잃은 성공보다 많고 사망도 늘지 않았다. 공통 위험 특징을 학습에 더 잘 쓰는 실험을 검토할 근거가 된다"
+}

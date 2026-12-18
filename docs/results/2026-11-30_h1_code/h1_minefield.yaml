@@ -1,0 +1,73 @@
+# H1 조건 판 (11/30 사용자 결정). 후퇴/전진 지형에 '표시된 지뢰 지대'만 둔다.
+# 지뢰 지대는 사전 지도로 출발 때부터 알고(앞길 정보), 두께 3칸·길이 800m 띠라 돌아가야 하며, 시간이 빠듯하다.
+# 목표까지 '살 길'뿐 아니라 '제때 닿는 길'을 이어서 보는 판단(H1)이 갈리는 조건을 보려는 판이다.
+
+mode: goal
+max_ticks: 300
+board:
+  size: 256
+  cell_m: 10.0
+  tick_s: 5.0
+terrain:
+  relief_m: 60.0
+  wavelength_m: 900.0
+  octaves: 3
+  persistence: 0.45
+  water_frac: 0.08
+  forest_frac: 0.22
+  forest_wavelength_m: 450.0
+  road_spacing_m: 900.0
+  height_norm_m: 60.0
+sight:
+  terrain_sight_m: 200.0
+  threat_detect_m: 40.0
+zone:
+  type: none
+goal:
+  edge_margin_m: 200.0
+spawn:
+  min_goal_distance_m: 1000.0
+  max_goal_distance_m: 1400.0
+  hazard_clearance_m: 60.0
+  require_solvable: true
+  max_tries: 30
+  max_rerolls: 5
+action:
+  reach_m: 320.0
+escape:
+  hop_ticks: 48
+score_map:
+  samples: 60
+  rounds: 3
+  keep_out_m: 200.0
+hazards:
+- name: marked_mine
+  label: 표시된 지뢰 지대
+  visibility: HIDDEN
+  shape: POINT
+  dynamics: STATIC
+  damage: INSTANT_DEATH
+  onset: PRESENT
+  severity: 5
+  count_per_km2: 320.0
+  detect_radius_m: 10.0
+  detect_prob: 0.3
+  placement:
+    type: chokepoint_bands
+    bands:
+    - 6
+    - 8
+    band_length_m: 800.0
+    band_width_m: 30.0
+    min_gap_m: 300.0
+    score_share: 0.8
+    angle_jitter_deg: 15.0
+    max_fill: 1.0
+    samples: 60
+    rounds: 3
+    keep_out_m: 200.0
+  prior_map:
+    prior_prob: 0.9
+    map_error_rate: 0.0
+    shift_share: 0.0
+    shift_cells: 1

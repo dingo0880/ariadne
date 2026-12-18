@@ -1,0 +1,3 @@
+ied.count_per_km2,corner_enemy.death_prob,patrol.death_prob,max_ticks,random_success,oracle_solvable,first_spawn_ok
+100.0,0.04,0.03,560,0.565,1.0,1.0
+140.0,0.04,0.03,560,0.49,1.0,1.0

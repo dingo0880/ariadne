@@ -1,0 +1,12 @@
+{
+  "checkpoint": "ppo_2699730_steps",
+  "steps": 2699730,
+  "path": "C:\\Users\\kangingu\\Desktop\\ariadne\\outputs\\rl\\ppo_path_risk_seed0\\checkpoints\\ppo_2699730_steps.zip",
+  "retreat": 0.66,
+  "radiation": 0.63,
+  "cqb": 0.51,
+  "mean": 0.6,
+  "criterion": "학습 시나리오 3개의 검증 판 성공률 평균이 가장 높은 저장본. 같으면 학습 판단 수가 적은 것 (eval/step5.py select와 같은 기준)",
+  "boards": "시나리오마다 검증 시드 100개 (2000000번대), 결정적 평가",
+  "note": "이 판들로 고른 저장본이라 같은 판에서 잰 비교는 탐색 결과다. 원래 저장본은 복사·수정하지 않았다."
+}

@@ -1,0 +1,5 @@
+# v2 판 실험 (11/29 사용자 결정). main_mixed와 같은 배정이고, 야외·도시 시나리오만 요소를 더한 v2 판으로 바꾼다.
+# 건물 판(CQB, 건물 화재)은 그대로다. CLAUDE.md 13장 "요소를 더한 v2 판".
+name: v2_mixed
+train: [retreat_v2, radiation_v2, cqb]
+test: [cbrn_v2, urban_v2, fire]

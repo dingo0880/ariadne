@@ -1,0 +1,11 @@
+urban greedy 940000 53 / 100 284s
+urban greedy 940100 55 / 100 312s
+urban escape_v2_k1 940000 51 / 100 418s
+urban escape_v2_k1 940100 61 / 100 446s
+urban escape_v4 940000 54 / 100 572s
+urban escape_v4 940100 58 / 100 599s
+urban chain_d0 940000 53 / 100 337s
+urban chain_d0 940100 58 / 100 339s
+urban chain_d1 940000 53 / 100 359s
+urban chain_d1 940100 58 / 100 376s
+LANE_DONE

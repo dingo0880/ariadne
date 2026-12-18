@@ -1,0 +1,301 @@
+scenario,seed,outcome,cause,ticks,hp,decisions,killer,dose_top
+retreat,2000000,DEAD_LETHAL,ambush,94,0.0,18,ambush,
+retreat,2000001,DEAD_INSTANT,mine,60,0.0,10,mine,
+retreat,2000002,SUCCESS,,286,100.0,39,,
+retreat,2000003,DEAD_LETHAL,ambush,160,0.0,41,ambush,
+retreat,2000004,DEAD_INSTANT,mine,56,0.0,17,mine,
+retreat,2000005,DEAD_INSTANT,mine,48,0.0,6,mine,
+retreat,2000006,DEAD_LETHAL,ambush,91,0.0,17,ambush,
+retreat,2000007,SUCCESS,,256,100.0,43,,
+retreat,2000008,SUCCESS,,351,100.0,61,,
+retreat,2000009,DEAD_INSTANT,mine,185,0.0,43,mine,
+retreat,2000010,SUCCESS,,189,100.0,26,,
+retreat,2000011,SUCCESS,,266,100.0,58,,
+retreat,2000012,SUCCESS,,279,100.0,52,,
+retreat,2000013,DEAD_LETHAL,attack_drone,167,0.0,28,attack_drone,
+retreat,2000014,SUCCESS,,259,100.0,42,,
+retreat,2000015,DEAD_LETHAL,patrol,224,0.0,38,patrol,
+retreat,2000016,SUCCESS,,348,100.0,48,,
+retreat,2000017,DEAD_LETHAL,ambush,29,0.0,5,ambush,
+retreat,2000018,SUCCESS,,190,100.0,28,,
+retreat,2000019,SUCCESS,,280,100.0,44,,
+retreat,2000020,DEAD_LETHAL,shelling,173,0.0,41,shelling,
+retreat,2000021,DEAD_INSTANT,mine,173,0.0,38,mine,
+retreat,2000022,SUCCESS,,348,100.0,60,,
+retreat,2000023,SUCCESS,,205,100.0,26,,
+retreat,2000024,SUCCESS,,244,100.0,38,,
+retreat,2000025,SUCCESS,,231,100.0,42,,
+retreat,2000026,SUCCESS,,261,100.0,43,,
+retreat,2000027,DEAD_LETHAL,ambush,140,0.0,24,ambush,
+retreat,2000028,DEAD_LETHAL,ambush,254,0.0,47,ambush,
+retreat,2000029,SUCCESS,,282,100.0,74,,
+retreat,2000030,SUCCESS,,272,100.0,59,,
+retreat,2000031,DEAD_LETHAL,attack_drone,197,0.0,48,attack_drone,
+retreat,2000032,SUCCESS,,257,100.0,52,,
+retreat,2000033,SUCCESS,,278,100.0,42,,
+retreat,2000034,DEAD_LETHAL,patrol,84,0.0,13,patrol,
+retreat,2000035,SUCCESS,,237,100.0,38,,
+retreat,2000036,SUCCESS,,200,100.0,28,,
+retreat,2000037,SUCCESS,,225,100.0,29,,
+retreat,2000038,DEAD_INSTANT,mine,64,0.0,15,mine,
+retreat,2000039,SUCCESS,,240,100.0,50,,
+retreat,2000040,DEAD_LETHAL,ambush,112,0.0,15,ambush,
+retreat,2000041,SUCCESS,,300,100.0,64,,
+retreat,2000042,SUCCESS,,280,100.0,54,,
+retreat,2000043,SUCCESS,,373,100.0,53,,
+retreat,2000044,DEAD_INSTANT,mine,123,0.0,20,mine,
+retreat,2000045,SUCCESS,,403,100.0,73,,
+retreat,2000046,DEAD_LETHAL,attack_drone,93,0.0,15,attack_drone,
+retreat,2000047,DEAD_INSTANT,mine,87,0.0,12,mine,
+retreat,2000048,TIMEOUT,시간 초과,560,100.0,116,,
+retreat,2000049,SUCCESS,,258,100.0,58,,
+retreat,2000050,SUCCESS,,388,100.0,80,,
+retreat,2000051,DEAD_LETHAL,shelling,422,0.0,70,shelling,
+retreat,2000052,DEAD_INSTANT,mine,116,0.0,16,mine,
+retreat,2000053,SUCCESS,,464,100.0,78,,
+retreat,2000054,SUCCESS,,306,100.0,50,,
+retreat,2000055,DEAD_INSTANT,mine,31,0.0,4,mine,
+retreat,2000056,DEAD_LETHAL,attack_drone,221,0.0,46,attack_drone,
+retreat,2000057,SUCCESS,,215,100.0,31,,
+retreat,2000058,SUCCESS,,258,100.0,39,,
+retreat,2000059,SUCCESS,,237,100.0,40,,
+retreat,2000060,SUCCESS,,327,100.0,61,,
+retreat,2000061,SUCCESS,,227,100.0,37,,
+retreat,2000062,SUCCESS,,260,100.0,47,,
+retreat,2000063,SUCCESS,,375,100.0,64,,
+retreat,2000064,SUCCESS,,251,100.0,41,,
+retreat,2000065,DEAD_INSTANT,mine,130,0.0,36,mine,
+retreat,2000066,SUCCESS,,241,100.0,40,,
+retreat,2000067,SUCCESS,,276,100.0,45,,
+retreat,2000068,DEAD_INSTANT,mine,154,0.0,24,mine,
+retreat,2000069,DEAD_LETHAL,attack_drone,49,0.0,15,attack_drone,
+retreat,2000070,DEAD_INSTANT,mine,177,0.0,34,mine,
+retreat,2000071,DEAD_LETHAL,attack_drone,96,0.0,23,attack_drone,
+retreat,2000072,SUCCESS,,194,100.0,33,,
+retreat,2000073,DEAD_LETHAL,patrol,50,0.0,8,patrol,
+retreat,2000074,SUCCESS,,222,100.0,47,,
+retreat,2000075,SUCCESS,,234,100.0,32,,
+retreat,2000076,DEAD_LETHAL,ambush,51,0.0,13,ambush,
+retreat,2000077,SUCCESS,,217,100.0,30,,
+retreat,2000078,DEAD_LETHAL,patrol,46,0.0,7,patrol,
+retreat,2000079,SUCCESS,,323,100.0,49,,
+retreat,2000080,SUCCESS,,199,100.0,26,,
+retreat,2000081,DEAD_INSTANT,mine,189,0.0,39,mine,
+retreat,2000082,SUCCESS,,384,100.0,78,,
+retreat,2000083,DEAD_LETHAL,patrol,125,0.0,23,patrol,
+retreat,2000084,SUCCESS,,236,100.0,42,,
+retreat,2000085,SUCCESS,,298,100.0,59,,
+retreat,2000086,SUCCESS,,228,100.0,37,,
+retreat,2000087,DEAD_LETHAL,shelling,105,0.0,22,shelling,
+retreat,2000088,SUCCESS,,287,100.0,41,,
+retreat,2000089,DEAD_INSTANT,mine,178,0.0,42,mine,
+retreat,2000090,SUCCESS,,212,100.0,29,,
+retreat,2000091,SUCCESS,,261,100.0,48,,
+retreat,2000092,DEAD_INSTANT,mine,270,0.0,36,mine,
+retreat,2000093,SUCCESS,,393,100.0,78,,
+retreat,2000094,SUCCESS,,315,100.0,52,,
+retreat,2000095,SUCCESS,,279,100.0,52,,
+retreat,2000096,DEAD_INSTANT,mine,61,0.0,14,mine,
+retreat,2000097,SUCCESS,,191,100.0,39,,
+retreat,2000098,SUCCESS,,285,100.0,40,,
+retreat,2000099,SUCCESS,,269,100.0,61,,
+radiation,2000000,SUCCESS,,232,100.0,31,,
+radiation,2000001,SUCCESS,,202,99.85,28,,fallout
+radiation,2000002,DEAD_HAZARD,누적 피해(hot_zone),179,0.0,29,,hot_zone
+radiation,2000003,DEAD_HAZARD,누적 피해(hot_zone),59,0.0,9,,hot_zone
+radiation,2000004,SUCCESS,,343,95.3,48,,hot_zone
+radiation,2000005,DEAD_HAZARD,누적 피해(hot_zone),44,0.0,8,,hot_zone
+radiation,2000006,DEAD_HAZARD,누적 피해(hot_zone),75,0.0,12,,hot_zone
+radiation,2000007,SUCCESS,,189,93.79,27,,fallout
+radiation,2000008,SUCCESS,,318,20.93,45,,hot_zone
+radiation,2000009,DEAD_HAZARD,누적 피해(hot_zone),59,0.0,8,,hot_zone
+radiation,2000010,DEAD_HAZARD,누적 피해(hot_zone),140,0.0,21,,hot_zone
+radiation,2000011,SUCCESS,,299,52.05,43,,hot_zone
+radiation,2000012,DEAD_HAZARD,누적 피해(hot_zone),164,0.0,25,,hot_zone
+radiation,2000013,DEAD_HAZARD,누적 피해(hot_zone),88,0.0,14,,hot_zone
+radiation,2000014,SUCCESS,,316,89.94,43,,hot_zone
+radiation,2000015,SUCCESS,,245,91.23,34,,hot_zone
+radiation,2000016,SUCCESS,,226,84.17,33,,hot_zone
+radiation,2000017,DEAD_HAZARD,누적 피해(hot_zone),54,0.0,8,,hot_zone
+radiation,2000018,SUCCESS,,168,90.62,22,,fallout
+radiation,2000019,DEAD_HAZARD,누적 피해(hot_zone),39,0.0,6,,hot_zone
+radiation,2000020,DEAD_HAZARD,누적 피해(hot_zone),47,0.0,8,,hot_zone
+radiation,2000021,SUCCESS,,244,100.0,33,,
+radiation,2000022,DEAD_HAZARD,누적 피해(hot_zone),215,0.0,31,,hot_zone
+radiation,2000023,DEAD_HAZARD,누적 피해(hot_zone),180,0.0,26,,hot_zone
+radiation,2000024,SUCCESS,,246,5.92,35,,hot_zone
+radiation,2000025,SUCCESS,,218,48.37,30,,hot_zone
+radiation,2000026,SUCCESS,,188,71.4,29,,hot_zone
+radiation,2000027,SUCCESS,,164,100.0,21,,
+radiation,2000028,DEAD_HAZARD,누적 피해(hot_zone),186,0.0,28,,hot_zone
+radiation,2000029,SUCCESS,,186,1.26,27,,hot_zone
+radiation,2000030,SUCCESS,,164,87.73,22,,fallout
+radiation,2000031,SUCCESS,,224,78.16,33,,hot_zone
+radiation,2000032,SUCCESS,,151,5.88,20,,hot_zone
+radiation,2000033,DEAD_HAZARD,누적 피해(hot_zone),117,0.0,17,,hot_zone
+radiation,2000034,DEAD_HAZARD,누적 피해(hot_zone),85,0.0,16,,hot_zone
+radiation,2000035,SUCCESS,,224,64.53,31,,fallout
+radiation,2000036,DEAD_HAZARD,누적 피해(hot_zone),134,0.0,21,,hot_zone
+radiation,2000037,SUCCESS,,256,46.61,37,,hot_zone
+radiation,2000038,DEAD_HAZARD,누적 피해(hot_zone),112,0.0,15,,hot_zone
+radiation,2000039,SUCCESS,,196,99.18,28,,hot_zone
+radiation,2000040,DEAD_HAZARD,누적 피해(hot_zone),188,0.0,31,,hot_zone
+radiation,2000041,DEAD_HAZARD,누적 피해(hot_zone),174,0.0,30,,hot_zone
+radiation,2000042,SUCCESS,,204,70.36,30,,fallout
+radiation,2000043,SUCCESS,,210,100.0,30,,
+radiation,2000044,SUCCESS,,234,24.4,37,,hot_zone
+radiation,2000045,DEAD_HAZARD,누적 피해(hot_zone),71,0.0,10,,hot_zone
+radiation,2000046,DEAD_HAZARD,누적 피해(hot_zone),58,0.0,10,,hot_zone
+radiation,2000047,SUCCESS,,287,6.91,40,,hot_zone
+radiation,2000048,DEAD_HAZARD,누적 피해(hot_zone),114,0.0,20,,hot_zone
+radiation,2000049,DEAD_HAZARD,누적 피해(hot_zone),161,0.0,24,,hot_zone
+radiation,2000050,DEAD_HAZARD,누적 피해(hot_zone),49,0.0,7,,hot_zone
+radiation,2000051,SUCCESS,,223,96.76,32,,fire
+radiation,2000052,SUCCESS,,253,2.71,36,,hot_zone
+radiation,2000053,DEAD_HAZARD,누적 피해(hot_zone),97,0.0,14,,hot_zone
+radiation,2000054,DEAD_HAZARD,누적 피해(hot_zone),48,0.0,7,,hot_zone
+radiation,2000055,SUCCESS,,298,81.73,40,,fallout
+radiation,2000056,SUCCESS,,208,64.04,27,,fallout
+radiation,2000057,DEAD_HAZARD,누적 피해(hot_zone),75,0.0,13,,hot_zone
+radiation,2000058,SUCCESS,,290,25.1,42,,hot_zone
+radiation,2000059,DEAD_HAZARD,누적 피해(hot_zone),68,0.0,10,,hot_zone
+radiation,2000060,SUCCESS,,170,98.7,25,,fallout
+radiation,2000061,SUCCESS,,236,54.1,33,,hot_zone
+radiation,2000062,SUCCESS,,208,100.0,29,,
+radiation,2000063,SUCCESS,,251,72.42,33,,hot_zone
+radiation,2000064,DEAD_HAZARD,누적 피해(hot_zone),127,0.0,19,,hot_zone
+radiation,2000065,DEAD_HAZARD,누적 피해(hot_zone),167,0.0,26,,hot_zone
+radiation,2000066,DEAD_HAZARD,누적 피해(hot_zone),471,0.0,62,,hot_zone
+radiation,2000067,SUCCESS,,212,77.42,29,,hot_zone
+radiation,2000068,SUCCESS,,195,100.0,27,,
+radiation,2000069,SUCCESS,,230,100.0,32,,
+radiation,2000070,SUCCESS,,187,14.21,27,,hot_zone
+radiation,2000071,DEAD_HAZARD,누적 피해(hot_zone),80,0.0,11,,hot_zone
+radiation,2000072,DEAD_HAZARD,누적 피해(hot_zone),108,0.0,16,,hot_zone
+radiation,2000073,DEAD_HAZARD,누적 피해(hot_zone),289,0.0,42,,hot_zone
+radiation,2000074,SUCCESS,,199,35.88,28,,hot_zone
+radiation,2000075,SUCCESS,,501,1.89,68,,hot_zone
+radiation,2000076,DEAD_HAZARD,누적 피해(hot_zone),88,0.0,12,,hot_zone
+radiation,2000077,DEAD_HAZARD,누적 피해(hot_zone),128,0.0,20,,hot_zone
+radiation,2000078,SUCCESS,,171,78.11,24,,fallout
+radiation,2000079,DEAD_HAZARD,누적 피해(hot_zone),71,0.0,11,,hot_zone
+radiation,2000080,DEAD_HAZARD,누적 피해(hot_zone),75,0.0,10,,hot_zone
+radiation,2000081,DEAD_HAZARD,누적 피해(hot_zone),138,0.0,20,,hot_zone
+radiation,2000082,DEAD_HAZARD,누적 피해(hot_zone),98,0.0,15,,hot_zone
+radiation,2000083,DEAD_HAZARD,누적 피해(hot_zone),73,0.0,10,,hot_zone
+radiation,2000084,SUCCESS,,142,100.0,19,,
+radiation,2000085,SUCCESS,,215,64.97,31,,hot_zone
+radiation,2000086,DEAD_HAZARD,누적 피해(hot_zone),69,0.0,11,,hot_zone
+radiation,2000087,DEAD_HAZARD,누적 피해(hot_zone),350,0.0,49,,hot_zone
+radiation,2000088,DEAD_HAZARD,누적 피해(hot_zone),127,0.0,18,,hot_zone
+radiation,2000089,DEAD_HAZARD,누적 피해(hot_zone),172,0.0,29,,hot_zone
+radiation,2000090,SUCCESS,,189,99.85,25,,fallout
+radiation,2000091,SUCCESS,,232,87.03,34,,fallout
+radiation,2000092,SUCCESS,,200,98.77,29,,fallout
+radiation,2000093,DEAD_HAZARD,누적 피해(hot_zone),171,0.0,23,,hot_zone
+radiation,2000094,SUCCESS,,190,100.0,24,,
+radiation,2000095,SUCCESS,,184,96.74,25,,fallout
+radiation,2000096,DEAD_HAZARD,누적 피해(hot_zone),193,0.0,31,,hot_zone
+radiation,2000097,SUCCESS,,456,88.91,62,,hot_zone
+radiation,2000098,DEAD_HAZARD,누적 피해(hot_zone),121,0.0,17,,hot_zone
+radiation,2000099,DEAD_HAZARD,누적 피해(hot_zone),292,0.0,38,,hot_zone
+cqb,2000000,SUCCESS,,124,100.0,17,,
+cqb,2000001,SUCCESS,,96,100.0,13,,
+cqb,2000002,DEAD_LETHAL,patrol,45,0.0,7,patrol,
+cqb,2000003,SUCCESS,,101,100.0,14,,
+cqb,2000004,DEAD_LETHAL,patrol,79,0.0,11,patrol,
+cqb,2000005,SUCCESS,,81,100.0,11,,
+cqb,2000006,SUCCESS,,49,100.0,8,,
+cqb,2000007,SUCCESS,,84,100.0,13,,
+cqb,2000008,SUCCESS,,87,100.0,12,,
+cqb,2000009,SUCCESS,,81,100.0,11,,
+cqb,2000010,SUCCESS,,67,100.0,9,,
+cqb,2000011,SUCCESS,,89,100.0,13,,
+cqb,2000012,SUCCESS,,115,100.0,18,,
+cqb,2000013,DEAD_LETHAL,room_enemy,26,0.0,4,room_enemy,
+cqb,2000014,DEAD_LETHAL,room_enemy,124,0.0,18,room_enemy,
+cqb,2000015,SUCCESS,,64,100.0,9,,
+cqb,2000016,SUCCESS,,73,100.0,10,,
+cqb,2000017,TIMEOUT,시간 초과,240,100.0,33,,
+cqb,2000018,SUCCESS,,57,100.0,9,,
+cqb,2000019,SUCCESS,,86,100.0,11,,
+cqb,2000020,SUCCESS,,174,100.0,23,,
+cqb,2000021,SUCCESS,,59,100.0,9,,
+cqb,2000022,DEAD_LETHAL,room_enemy,113,0.0,16,room_enemy,
+cqb,2000023,SUCCESS,,54,100.0,8,,
+cqb,2000024,DEAD_LETHAL,patrol,88,0.0,12,patrol,
+cqb,2000025,SUCCESS,,45,100.0,6,,
+cqb,2000026,SUCCESS,,49,100.0,7,,
+cqb,2000027,SUCCESS,,92,100.0,13,,
+cqb,2000028,DEAD_LETHAL,patrol,75,0.0,10,patrol,
+cqb,2000029,DEAD_LETHAL,patrol,152,0.0,20,patrol,
+cqb,2000030,SUCCESS,,64,100.0,10,,
+cqb,2000031,SUCCESS,,65,100.0,10,,
+cqb,2000032,DEAD_LETHAL,patrol,38,0.0,7,patrol,
+cqb,2000033,SUCCESS,,75,100.0,11,,
+cqb,2000034,DEAD_LETHAL,patrol,18,0.0,4,patrol,
+cqb,2000035,SUCCESS,,106,100.0,15,,
+cqb,2000036,DEAD_LETHAL,patrol,57,0.0,9,patrol,
+cqb,2000037,SUCCESS,,99,100.0,13,,
+cqb,2000038,SUCCESS,,124,100.0,19,,
+cqb,2000039,SUCCESS,,61,100.0,10,,
+cqb,2000040,DEAD_LETHAL,room_enemy,145,0.0,20,room_enemy,
+cqb,2000041,TIMEOUT,시간 초과,240,100.0,32,,
+cqb,2000042,DEAD_LETHAL,patrol,71,0.0,11,patrol,
+cqb,2000043,DEAD_LETHAL,patrol,43,0.0,6,patrol,
+cqb,2000044,DEAD_LETHAL,room_enemy,67,0.0,9,room_enemy,
+cqb,2000045,DEAD_LETHAL,room_enemy,151,0.0,20,room_enemy,
+cqb,2000046,DEAD_LETHAL,room_enemy,35,0.0,5,room_enemy,
+cqb,2000047,DEAD_LETHAL,patrol,74,0.0,10,patrol,
+cqb,2000048,DEAD_LETHAL,patrol,48,0.0,7,patrol,
+cqb,2000049,DEAD_LETHAL,room_enemy,84,0.0,12,room_enemy,
+cqb,2000050,SUCCESS,,172,100.0,25,,
+cqb,2000051,SUCCESS,,89,100.0,13,,
+cqb,2000052,SUCCESS,,86,100.0,14,,
+cqb,2000053,SUCCESS,,95,100.0,13,,
+cqb,2000054,SUCCESS,,228,100.0,32,,
+cqb,2000055,SUCCESS,,137,100.0,19,,
+cqb,2000056,SUCCESS,,45,100.0,6,,
+cqb,2000057,SUCCESS,,98,100.0,13,,
+cqb,2000058,SUCCESS,,69,100.0,10,,
+cqb,2000059,TIMEOUT,시간 초과,240,100.0,32,,
+cqb,2000060,SUCCESS,,53,100.0,7,,
+cqb,2000061,DEAD_LETHAL,room_enemy,36,0.0,5,room_enemy,
+cqb,2000062,DEAD_LETHAL,patrol,44,0.0,6,patrol,
+cqb,2000063,SUCCESS,,42,100.0,6,,
+cqb,2000064,TIMEOUT,시간 초과,240,100.0,31,,
+cqb,2000065,DEAD_LETHAL,patrol,80,0.0,11,patrol,
+cqb,2000066,SUCCESS,,107,100.0,15,,
+cqb,2000067,DEAD_LETHAL,room_enemy,77,0.0,11,room_enemy,
+cqb,2000068,DEAD_LETHAL,room_enemy,132,0.0,19,room_enemy,
+cqb,2000069,DEAD_LETHAL,patrol,45,0.0,7,patrol,
+cqb,2000070,SUCCESS,,234,100.0,31,,
+cqb,2000071,DEAD_LETHAL,patrol,38,0.0,5,patrol,
+cqb,2000072,DEAD_LETHAL,patrol,49,0.0,8,patrol,
+cqb,2000073,SUCCESS,,122,100.0,17,,
+cqb,2000074,DEAD_LETHAL,patrol,42,0.0,6,patrol,
+cqb,2000075,SUCCESS,,88,100.0,13,,
+cqb,2000076,DEAD_LETHAL,patrol,35,0.0,6,patrol,
+cqb,2000077,SUCCESS,,184,100.0,26,,
+cqb,2000078,SUCCESS,,68,100.0,10,,
+cqb,2000079,DEAD_LETHAL,patrol,41,0.0,7,patrol,
+cqb,2000080,SUCCESS,,220,100.0,30,,
+cqb,2000081,DEAD_LETHAL,patrol,19,0.0,3,patrol,
+cqb,2000082,DEAD_LETHAL,room_enemy,70,0.0,10,room_enemy,
+cqb,2000083,SUCCESS,,92,100.0,13,,
+cqb,2000084,DEAD_LETHAL,patrol,23,0.0,3,patrol,
+cqb,2000085,SUCCESS,,72,100.0,10,,
+cqb,2000086,DEAD_LETHAL,patrol,68,0.0,11,patrol,
+cqb,2000087,SUCCESS,,65,100.0,9,,
+cqb,2000088,DEAD_LETHAL,patrol,17,0.0,3,patrol,
+cqb,2000089,SUCCESS,,55,100.0,8,,
+cqb,2000090,DEAD_LETHAL,room_enemy,85,0.0,12,room_enemy,
+cqb,2000091,SUCCESS,,66,100.0,9,,
+cqb,2000092,DEAD_LETHAL,patrol,114,0.0,16,patrol,
+cqb,2000093,DEAD_LETHAL,patrol,137,0.0,19,patrol,
+cqb,2000094,SUCCESS,,70,100.0,10,,
+cqb,2000095,SUCCESS,,124,100.0,17,,
+cqb,2000096,SUCCESS,,63,100.0,9,,
+cqb,2000097,SUCCESS,,43,100.0,7,,
+cqb,2000098,DEAD_LETHAL,patrol,136,0.0,18,patrol,
+cqb,2000099,SUCCESS,,71,100.0,9,,

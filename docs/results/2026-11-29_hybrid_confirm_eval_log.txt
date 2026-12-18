@@ -1,0 +1,111 @@
+시작 Sun Nov 29 04:35:20     2026
+기록할 판 200개, 프로세스 15개
+200/200 판, 19초
+기록할 판 200개, 프로세스 15개
+200/200 판, 21초
+기록할 판 200개, 프로세스 15개
+200/200 판, 4초
+기록할 판 200개, 프로세스 15개
+200/200 판, 21초
+기록할 판 200개, 프로세스 15개
+200/200 판, 13초
+기록할 판 200개, 프로세스 15개
+200/200 판, 19초
+retreat: 판 3개 비교 끝
+radiation: 판 3개 비교 끝
+cqb: 판 3개 비교 끝
+cbrn: 판 3개 비교 끝
+urban: 판 3개 비교 끝
+fire: 판 3개 비교 끝
+모두 같음
+[train] greedy: 성공 360 사망 237 시간 초과 3 (117초)
+[train] ppo@B3m_s0_final_det: 성공 293 사망 183 시간 초과 124 (174초)
+[train] hyb@B3m_s0_or: 성공 357 사망 231 시간 초과 12, 넘긴 판 203, 넘기지 않은 판 중 순수 PPO와 다른 판 0 (141초)
+[train] hyb@B3m_s0_time: 성공 348 사망 215 시간 초과 37, 넘긴 판 144, 넘기지 않은 판 중 순수 PPO와 다른 판 0 (151초)
+[train] ppo@B3m_s1_final_det: 성공 322 사망 198 시간 초과 80 (143초)
+[train] hyb@B3m_s1_or: 성공 366 사망 228 시간 초과 6, 넘긴 판 145, 넘기지 않은 판 중 순수 PPO와 다른 판 0 (129초)
+[train] hyb@B3m_s1_time: 성공 361 사망 221 시간 초과 18, 넘긴 판 98, 넘기지 않은 판 중 순수 PPO와 다른 판 0 (141초)
+[train] ppo@B3m_s2_final_det: 성공 322 사망 197 시간 초과 81 (139초)
+[train] hyb@B3m_s2_or: 성공 374 사망 222 시간 초과 4, 넘긴 판 158, 넘기지 않은 판 중 순수 PPO와 다른 판 0 (128초)
+[train] hyb@B3m_s2_time: 성공 363 사망 220 시간 초과 17, 넘긴 판 103, 넘기지 않은 판 중 순수 PPO와 다른 판 0 (138초)
+[train] chain_d1: 성공 378 사망 205 시간 초과 17 (146초)
+[train] escape_v4: 성공 362 사망 211 시간 초과 27 (436초)
+[test] greedy: 성공 315 사망 285 시간 초과 0 (131초)
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "C:\Users\kangingu\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\process.py", line 254, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+  File "C:\Users\kangingu\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\process.py", line 203, in _process_chunk
+    return [fn(*args) for args in chunk]
+            ~~^^^^^^^
+  File "C:\Users\kangingu\Desktop\ariadne\ariadne_nav\eval\step5_hybrid_confirm.py", line 120, in _episode
+    episode, env, _ = play(scenario, name, seed, overrides, on_tick=hook, agent=agent, world_factory=_factory(verdict))
+                      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kangingu\Desktop\ariadne\ariadne_nav\eval\runner.py", line 146, in play
+    obs, _, done, _, info = env.step(action)
+                            ~~~~~~~~^^^^^^^^
+  File "C:\Users\kangingu\Desktop\ariadne\ariadne_nav\env\ariadne_env.py", line 275, in step
+    obs, info = self._observe()
+                ~~~~~~~~~~~~~^^
+  File "C:\Users\kangingu\Desktop\ariadne\ariadne_nav\env\ariadne_env.py", line 173, in _observe
+    obs.update(self._candidate_obs(view, mask))
+               ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\kangingu\Desktop\ariadne\ariadne_nav\env\ariadne_env.py", line 184, in _candidate_obs
+    travel = world.graph.times(world.known_cost, view.pos, limit=limit)
+  File "C:\Users\kangingu\Desktop\ariadne\ariadne_nav\core\moves.py", line 107, in times
+    return np.ceil(self.search(cost, starts, limit, reverse)[0])
+                   ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kangingu\Desktop\ariadne\ariadne_nav\core\moves.py", line 91, in search
+    matrix = self._matrix(self._weights(cost), reverse)
+                          ~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\kangingu\Desktop\ariadne\ariadne_nav\core\moves.py", line 66, in _weights
+    weight = np.maximum(np.rint(flat[self.target] * self.scale * TICK_STEPS), 1.0) / TICK_STEPS
+                                ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 3.69 MiB for an array with shape (483492,) and data type float64
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\kangingu\Desktop\ariadne\ariadne_nav\eval\step5_hybrid_confirm.py", line 406, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\kangingu\Desktop\ariadne\ariadne_nav\eval\step5_hybrid_confirm.py", line 400, in main
+    cmd_eval(args.group, args.workers, args.smoke)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kangingu\Desktop\ariadne\ariadne_nav\eval\step5_hybrid_confirm.py", line 195, in cmd_eval
+    rows = run_pool([(method, sc, x, v, cfg["overrides"], rule) for sc, x, v in base], _episode, model, workers)
+  File "C:\Users\kangingu\Desktop\ariadne\ariadne_nav\eval\step5_diag.py", line 164, in run_pool
+    return list(pool.map(fn, tasks, chunksize=1))
+  File "C:\Users\kangingu\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\process.py", line 617, in _chain_from_iterable_of_lists
+    for element in iterable:
+                   ^^^^^^^^
+  File "C:\Users\kangingu\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\kangingu\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\kangingu\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 456, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\kangingu\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 3.69 MiB for an array with shape (483492,) and data type float64
+끝 Sun Nov 29 05:13:57     2026 종료 코드 0
+== 시험 시나리오 다시 시작 (프로세스 8개, 학습과 함께) Sun Nov 29 05:15:38     2026
+[test] ppo@B3m_s0_final_det: 성공 294 사망 248 시간 초과 58 (285초)
+[test] hyb@B3m_s0_or: 성공 332 사망 267 시간 초과 1, 넘긴 판 172, 넘기지 않은 판 중 순수 PPO와 다른 판 0 (250초)
+[test] hyb@B3m_s0_time: 성공 327 사망 256 시간 초과 17, 넘긴 판 75, 넘기지 않은 판 중 순수 PPO와 다른 판 0 (270초)
+[test] ppo@B3m_s1_final_det: 성공 324 사망 247 시간 초과 29 (256초)
+[test] hyb@B3m_s1_or: 성공 334 사망 266 시간 초과 0, 넘긴 판 134, 넘기지 않은 판 중 순수 PPO와 다른 판 0 (235초)
+[test] hyb@B3m_s1_time: 성공 341 사망 253 시간 초과 6, 넘긴 판 36, 넘기지 않은 판 중 순수 PPO와 다른 판 0 (254초)
+[test] ppo@B3m_s2_final_det: 성공 306 사망 261 시간 초과 33 (260초)
+[test] hyb@B3m_s2_or: 성공 328 사망 272 시간 초과 0, 넘긴 판 143, 넘기지 않은 판 중 순수 PPO와 다른 판 0 (241초)
+[test] hyb@B3m_s2_time: 성공 317 사망 272 시간 초과 11, 넘긴 판 50, 넘기지 않은 판 중 순수 PPO와 다른 판 0 (258초)
+[test] chain_d1: 성공 326 사망 266 시간 초과 8 (273초)
+[test] escape_v4: 성공 344 사망 252 시간 초과 4 (703초)
+끝 Sun Nov 29 06:10:29     2026 종료 코드 0

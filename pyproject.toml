@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ariadne-nav"
+version = "0.1.0"
+description = "Chained safe-zone navigation under hidden threats"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "scikit-image>=0.22",
+    "matplotlib>=3.8",
+    "pillow>=10.0",
+    "pyyaml>=6.0",
+    "gymnasium>=0.29",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+include = ["ariadne_nav*"]
+
+[tool.setuptools.package-data]
+ariadne_nav = ["configs/*.yaml", "configs/scenarios/*.yaml", "configs/splits/*", "configs/rl/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: 시간이 오래 걸리는 테스트"]

@@ -1,0 +1,71 @@
+판 수 문제: 없음 (30조합 모두 시드 940000~940199 각 1번)
+짝지은 판 수: 1200 / 빈칸: 0
+
+성공 수 (시나리오별, 합)
+method     greedy  escape_v2_k1  escape_v4  chain_d0  chain_d1
+scen                                                          
+cbrn           98           106        123       118       116
+retreat       108           115         97        91        96
+radiation      85           101        152       150       149
+urban         108           112        112       111       111
+cqb           123           114        121       118       118
+fire          112           110        114       112       117
+합 {'greedy': 634, 'escape_v2_k1': 658, 'escape_v4': 719, 'chain_d0': 700, 'chain_d1': 707}
+
+결과 종류 (합산)
+method        greedy  escape_v2_k1  escape_v4  chain_d0  chain_d1
+outcome                                                          
+DEAD_HAZARD      243           223        130       134       130
+DEAD_INSTANT     167           147        157       177       182
+DEAD_LETHAL      150           155        163       156       154
+SUCCESS          634           658        719       700       707
+TIMEOUT            6            17         31        33        27
+
+막다른 상태에 빠진 판 수: {'greedy': 341, 'escape_v2_k1': 340, 'escape_v4': 271, 'chain_d0': 261, 'chain_d1': 252}
+
+짝 비교 (정확 McNemar = 엇갈린 판의 이항검정)
+escape_v4 vs escape_v2_k1 합산: 192 : 131, p = 0.0008159
+   cbrn: 50 : 33, p = 0.0784
+   retreat: 23 : 41, p = 0.0328
+   radiation: 66 : 15, p = 8.63e-09
+   urban: 34 : 34, p = 1
+   cqb: 13 : 6, p = 0.167
+   fire: 6 : 2, p = 0.289
+chain_d1 vs chain_d0 합산: 47 : 40, p = 0.5203
+   cbrn: 9 : 11, p = 0.824
+   retreat: 12 : 7, p = 0.359
+   radiation: 9 : 10, p = 1
+   urban: 4 : 4, p = 1
+   cqb: 8 : 8, p = 1
+   fire: 5 : 0, p = 0.0625
+escape_v4 vs greedy 합산: 214 : 129, p = 5.174e-06
+   cbrn: 53 : 28, p = 0.00728
+   retreat: 35 : 46, p = 0.266
+   radiation: 77 : 10, p = 5.92e-14
+   urban: 35 : 31, p = 0.712
+   cqb: 9 : 11, p = 0.824
+   fire: 5 : 3, p = 0.727
+chain_d1 vs greedy 합산: 165 : 92, p = 6.185e-06
+   cbrn: 38 : 20, p = 0.0247
+   retreat: 26 : 38, p = 0.169
+   radiation: 68 : 4, p = 4.62e-16
+   urban: 22 : 19, p = 0.755
+   cqb: 5 : 10, p = 0.302
+   fire: 6 : 1, p = 0.125
+chain_d0 vs greedy 합산: 162 : 96, p = 4.756e-05
+   cbrn: 39 : 19, p = 0.0119
+   retreat: 22 : 39, p = 0.0396
+   radiation: 67 : 2, p = 8.19e-18
+   urban: 22 : 19, p = 0.755
+   cqb: 8 : 13, p = 0.383
+   fire: 4 : 4, p = 1
+escape_v4 vs chain_d1 합산: 129 : 117, p = 0.4832
+   cbrn: 38 : 31, p = 0.47
+   retreat: 35 : 34, p = 1
+   radiation: 17 : 14, p = 0.72
+   urban: 33 : 32, p = 1
+   cqb: 6 : 3, p = 0.508
+   fire: 0 : 3, p = 0.25
+
+930000번대: 1200판, d1만 51 : d0만 34
+합친 2400판: 98 : 74, p = 0.07917

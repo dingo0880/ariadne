@@ -1,0 +1,5 @@
+fallout.sources_per_km2,hot_zone.sources_per_km2,fallout.damage_per_tick,max_ticks,random_success,oracle_solvable,first_spawn_ok
+0.8,0.8,6.0,560,0.58,1.0,1.0
+0.8,0.8,9.0,560,0.58,1.0,1.0
+0.8,1.2,6.0,560,0.435,1.0,1.0
+0.8,1.0,6.0,560,0.48,1.0,1.0

@@ -1,0 +1,10 @@
+retreat greedy 940000 57 / 100 412s
+retreat greedy 940100 51 / 100 425s
+retreat escape_v2_k1 940000 54 / 100 641s
+retreat escape_v2_k1 940100 61 / 100 687s
+retreat escape_v4 940000 47 / 100 886s
+retreat escape_v4 940100 50 / 100 836s
+retreat chain_d0 940000 46 / 100 440s
+retreat chain_d0 940100 45 / 100 475s
+retreat chain_d1 940000 50 / 100 506s
+retreat chain_d1 940100 46 / 100 537s

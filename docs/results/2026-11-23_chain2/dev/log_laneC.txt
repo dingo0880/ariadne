@@ -1,0 +1,12 @@
+retreat chain_d0_fs0.75 26 / 50 127s
+retreat chain_d1_fs0.75 26 / 50 145s
+retreat escape_v3_fs0.9 25 / 50 295s
+radiation chain_d0_fs0.75 22 / 50 121s
+radiation chain_d1_fs0.75 22 / 50 128s
+radiation escape_v3_fs0.9 21 / 50 205s
+fire chain_d0_fs0.75 24 / 50 28s
+fire chain_d1_fs0.75 24 / 50 30s
+fire escape_v3_fs0.9 24 / 50 28s
+cbrn chain_d0_fs0.75 26 / 50 165s
+cbrn chain_d1_fs0.75 26 / 50 201s
+STOPPED 18:43 — 앞 4개 시나리오에서 v1(h=0)·v3 0.75보다 낮아 남은 조합은 돌리지 않음

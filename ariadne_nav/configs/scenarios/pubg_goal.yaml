@@ -1,0 +1,68 @@
+# 배그 재현 판, 목표형 (11/29 사용자 결정, CLAUDE.md 7장). 학습에는 쓰지 않는다.
+# 에란겔 지형 한 장 + 경기 기록. 시드가 경기와 착지 지점을 고른다. 목표는 그 경기의 마지막 원 중심이다.
+# 위협은 그 경기의 실제 킬이다. 모든 수치는 실험용 가정값이고, 사망 확률은 보정용 경기로 맞춘다.
+
+mode: goal
+max_ticks: 400            # 판마다 (경기 끝 − 착지) ÷ 5초로 바뀐다
+
+board:
+  generator: pubg
+  size: 256
+  cell_m: 31.875          # 8160m ÷ 256
+  tick_s: 5.0             # 길 1칸을 초속 약 6.4m로 달림
+
+pubg:
+  map_file: outputs/pubg/erangel_256.npz
+  manifest: outputs/pubg/manifest.csv
+  match_dir: outputs/pubg/matches
+  split: calibration      # 평가는 evaluation으로 바꿔서 돌린다
+
+terrain:
+  height_norm_m: 200.0
+
+terrain_cost:
+  water: 4.0              # 배그 재현 판만 수영 (CLAUDE.md 5장)
+
+sight:
+  terrain_sight_m: 500.0
+  threat_detect_m: 96.0
+
+zone:
+  type: none
+
+goal:
+  edge_margin_m: 0.0      # 쓰지 않는다 (목표는 기록의 마지막 원 중심)
+
+spawn:
+  min_goal_distance_m: 500.0
+  min_ticks: 20
+  hazard_clearance_m: 32.0
+  require_solvable: true
+  max_tries: 200
+  max_rerolls: 1
+
+action:
+  reach_m: 1020.0         # 후보 반경 32칸 (다른 야외 판과 칸 수가 같다)
+
+escape:
+  hop_ticks: 48
+
+hazards:
+  - name: pubg_kill
+    label: 실제 킬 위치의 적
+    visibility: HIDDEN
+    shape: POINT
+    dynamics: SCHEDULED     # 기록의 킬 시각 앞뒤로만 나타난다
+    damage: LETHAL_PROB
+    onset: TIMED
+    severity: 4
+    range_m: 60.0           # 믿음 지도의 위협 도달 범위 (보정용 사람 킬 거리 75%)
+    death_prob: 0.2         # 보정용 경기로 맞춤 (11/29, 개발 시드 0~199에서 무작위 생존 54.0%)
+    detect_radius_m: 96.0
+    detect_prob: 0.5
+    track_decay: 0.9
+    before_s: 60.0          # 킬한 사람은 킬 1분 전부터 5분 뒤까지 그 자리에 있다 (가정값, 위와 같이 맞춤)
+    after_s: 300.0
+    min_range_m: 32.0
+    max_range_m: 300.0
+    bot_scale: 0.0436       # outputs/pubg/calibration.json (보정용 일반전)

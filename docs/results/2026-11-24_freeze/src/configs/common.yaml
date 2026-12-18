@@ -1,0 +1,83 @@
+# 공통 규칙. 모든 수치는 실험용 가정값이다.
+
+obs:
+  global_size: 64
+  local_size: 32
+  # 채널 13·15를 계속 줄지는 미정이라 끌 수 있게 둔다.
+  include_aggregate_risk: true
+  # RL용 후보 특징 (env/candidate_obs.py). 비교 기준 평가는 끈 채로 돌려서 관측이 바뀌지 않는다.
+  candidate_features: false
+  # 채널 3 정규화: 틱당 피해가 이 값이면 1
+  max_damage_per_tick: 20.0
+  # 채널 6 정규화: 1칸에 이 틱이 걸리면 1
+  move_cost_cap: 8.0
+
+action:
+  num_candidates: 16
+  replan_every: 8
+  risk_filter_threshold: 0.5
+
+escape:
+  # EscapeCount가 후보 사이를 한 단계로 치는 틱 수
+  hop_ticks: 12
+  # EscapeCount v2 (목표형): 가장 많이 나아가는 후보의 이 비율 이상 나아가는 후보만 비교한다
+  forward_share: 0.5
+
+eval:
+  # 평가 시드. 개발 시드는 이 범위와 겹치면 안 된다.
+  first_seed: 900000
+  count: 200
+
+pathing:
+  # 길찾기 비용 = 이동 비용 + risk_weight × 추정 위험
+  risk_weight: 20.0
+
+agent:
+  max_hp: 100.0
+
+terrain_cost:
+  grass: 1.5
+  road: 1.0
+  forest: 2.0
+  water: .inf
+  floor: 1.0
+  wall: .inf
+  door: 1.0
+  stairs: 2.0
+  alley: 1.0
+  low_furniture: .inf
+  tall_furniture: .inf
+  window: .inf
+  void: .inf
+
+slope:
+  # 경사 = 고도 변화 / 수평 거리
+  max_slope: 0.7
+  uphill_k: 2.0
+
+cover:
+  # 지형별 옆 가림과 위쪽 가림
+  grass: {side: 0.0, top: 0.0}
+  road: {side: 0.0, top: 0.0}
+  forest: {side: 0.6, top: 1.0}
+  water: {side: 0.0, top: 0.0}
+  floor: {side: 0.0, top: 1.0}
+  wall: {side: 1.0, top: 0.0}
+  door: {side: 1.0, top: 0.0}
+  stairs: {side: 0.0, top: 1.0}
+  alley: {side: 0.0, top: 0.0}
+  # 낮은 가구와 창문은 너머가 보이지만 몸을 가려 준다. 가림은 지형 종류로 판정한다
+  low_furniture: {side: 0.5, top: 0.0}
+  tall_furniture: {side: 1.0, top: 0.0}
+  window: {side: 0.5, top: 0.0}
+  void: {side: 1.0, top: 0.0}
+
+sight:
+  eye_height_m: 1.7
+  forest_block_cells: 2
+
+reward:
+  stage_survived: 1.0
+  goal_reached: 1.0
+  death: -10.0
+  damage_scale: -0.01

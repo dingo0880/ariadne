@@ -1,0 +1,11 @@
+radiation greedy 940000 42 / 100 589s
+radiation greedy 940100 43 / 100 442s
+radiation escape_v2_k1 940000 48 / 100 748s
+radiation escape_v2_k1 940100 53 / 100 686s
+radiation escape_v4 940000 75 / 100 800s
+radiation escape_v4 940100 77 / 100 746s
+radiation chain_d0 940000 74 / 100 541s
+radiation chain_d0 940100 76 / 100 518s
+radiation chain_d1 940000 73 / 100 639s
+radiation chain_d1 940100 76 / 100 543s
+LANE_DONE

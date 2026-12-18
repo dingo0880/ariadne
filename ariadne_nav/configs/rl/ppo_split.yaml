@@ -1,0 +1,60 @@
+# 추출기 분리 짧은 비교 실험의 B 조건 (11/11 사용자 결정). ppo_path_risk(A, 공유형)와 모두 같고
+# 정책과 가치가 특징 추출기를 따로 쓰는 것 하나만 다르다 (network.share_features_extractor: false).
+# 학습 전 가중치는 A의 학습 전 모델(outputs/rl/ppo_path_risk_seed0/initial.zip)에서 복사한다 (train --init-from).
+split: main_mixed
+
+# 관측에 후보 특징과 내 위치·걸음 상태를 더한다 (env/candidate_obs.py). 판과 보상은 그대로다.
+overrides:
+  obs:
+    candidate_features: true
+    # 후보마다 경로 위 위험 합·최대 (11/10). 합은 1 - exp(-합 / path_risk_scale).
+    # scale 1: 학습 판(Random 경로)에서 합>0인 허용 후보의 1-exp(-합) 중앙값이 0.60, 0.95 이상이 19%라 1 근처에 몰리지 않았다.
+    candidate_path_risk: true
+    path_risk_scale: 1.0
+
+seeds:
+  # 학습 판과 검증 판은 학습 시나리오(후퇴/전진, 방사능, CQB)에서만 뽑는다.
+  # 평가 시드(900000~900199, 910000~910199)나 개발 시드(0~199, 2000~2049)와 겹치면 에러를 낸다 (eval/seeds.py).
+  train: {first: 1000000, count: 5000}
+  validation: {first: 2000000, count: 100}
+  # 비교 전용 검증 판 (11/10 사용자 결정). 저장본은 validation으로 고르고, 방법 비교는 이 판에서만 한다.
+  compare: {first: 2000100, count: 100}
+  # 다음 합격 판정용 미사용 판 (11/11 사용자 결정). 합격 기준을 먼저 적은 뒤에만 평가한다. 짧은 실험에서는 쓰지 않는다.
+  holdout: {first: 2000200, count: 100}
+
+# 판마다 학습 시나리오 하나를 같은 확률로 뽑는다.
+mix: uniform
+
+ppo:
+  learning_rate: 3.0e-4
+  n_steps: 256          # 환경 하나가 한 번 모으는 판단 수
+  batch_size: 512
+  n_epochs: 4
+  # 판단 단위 할인. 한 판단은 1~8틱이고 한 판은 판단 8~60번이다. 0.999면 60번 뒤에도 보상이 94% 남아서
+  # 판단을 자주 끊는 길(위험을 자주 발견하는 길)이 손해를 거의 보지 않는다. 판단·틱 단위 차이도 거의 없어진다.
+  gamma: 0.999
+  gae_lambda: 0.95
+  clip_range: 0.2
+  ent_coef: 0.01
+  vf_coef: 0.5
+  max_grad_norm: 0.5
+
+network:
+  context_dim: 256      # 지도·내 상태를 요약한 크기
+  candidate_dim: 64     # 후보 하나를 요약한 크기
+  value_hidden: 256
+  # 정책·가치가 추출기를 따로 쓴다. 가치 손실의 기울기가 정책 쪽 추출기에 들어가지 않는다.
+  share_features_extractor: false
+
+run:
+  envs: null            # 동시에 돌리는 판 수. null이면 CPU 수 - 1
+  device: auto          # GPU가 있으면 GPU
+  pilot_steps: 100000   # 시범 학습. 속도를 재고 본 학습 길이를 정한다
+  total_steps: 3000000  # 11/9 사용자 결정. 시범 학습 초당 85판단 기준 약 9.8시간 (자취방 PC)
+  save_every: 100000    # 중간 저장 간격 (판단 수)
+  run_seeds: [0]        # 이번에는 시드 0만 (11/10)
+
+validation:
+  # 중간 저장본마다 검증 판에서 성공률을 재고, 학습 시나리오 셋의 평균이 가장 높은 것을 고른다.
+  # 시험 시나리오는 고르는 데 쓰지 않는다.
+  seeds_per_scenario: 100

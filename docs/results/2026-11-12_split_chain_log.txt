@@ -1,0 +1,18 @@
+11-12 01:28:07 === 이어 돌리기 시작 ===
+11-12 01:28:07 시작 train_split_B_separate_seed0: -m ariadne_nav.rl.train --config ppo_split --name split_B_separate_seed0 --steps 400000 --save-every 50000 --probe --init-from outputs/rl/ppo_path_risk_seed0/initial.zip
+11-12 02:55:01 끝 train_split_B_separate_seed0: EXIT 0, 86.9분
+11-12 02:55:01 시작 probs_AB: -m ariadne_nav.eval.step5_split probs
+11-12 02:55:17 끝 probs_AB: EXIT 0, 0.3분
+11-12 02:55:17 시작 decide: -m ariadne_nav.eval.step5_split decide
+11-12 02:55:21 끝 decide: EXIT 0, 0.1분
+11-12 02:55:21 판정: TV {'A': 0.04999860300496221, 'B': 0.38362961129348333}, 점수기 변화 {'A': 1.536144085277145, 'B': 1.7196998393064404}, C 돌림 True, C의 vf_coef 0.001 (기준 맞음 False)
+11-12 02:55:21 C 설정을 만들었다: ppo_split_lowvf.yaml, vf_coef 0.001
+11-12 02:55:21 시작 train_split_C_separate_lowvf_seed0: -m ariadne_nav.rl.train --config ppo_split_lowvf --name split_C_separate_lowvf_seed0 --steps 400000 --save-every 50000 --probe --init-from outputs/rl/ppo_path_risk_seed0/initial.zip
+11-12 04:21:38 끝 train_split_C_separate_lowvf_seed0: EXIT 0, 86.3분
+11-12 04:21:38 시작 probs_ABC: -m ariadne_nav.eval.step5_split probs
+11-12 04:21:55 끝 probs_ABC: EXIT 0, 0.3분
+11-12 04:21:55 시작 eval: -m ariadne_nav.eval.step5_split eval --workers 8
+11-12 04:32:41 끝 eval: EXIT 0, 10.8분
+11-12 04:32:41 시작 summary: -m ariadne_nav.eval.step5_split summary
+11-12 04:32:45 끝 summary: EXIT 0, 0.1분
+11-12 04:32:45 === 모두 끝 ===

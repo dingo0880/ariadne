@@ -1,0 +1,105 @@
+{
+  "code_version": null,
+  "status": "complete",
+  "engine_hash": "b1d023aadb0604ed551db57ef8e4f1098b63a8fde6215328549589df3b02d5e4",
+  "config": {
+    "split": "main_mixed",
+    "overrides": {
+      "obs": {
+        "candidate_features": true,
+        "candidate_path_risk": true,
+        "path_risk_scale": 1.0
+      },
+      "reward": {
+        "goal_reached": 5.0
+      }
+    },
+    "seeds": {
+      "train": {
+        "first": 1000000,
+        "count": 5000
+      },
+      "validation": {
+        "first": 2000000,
+        "count": 100
+      },
+      "compare": {
+        "first": 2000100,
+        "count": 100
+      },
+      "holdout": {
+        "first": 2000200,
+        "count": 100
+      }
+    },
+    "mix": "uniform",
+    "ppo": {
+      "learning_rate": 0.0003,
+      "n_steps": 256,
+      "batch_size": 512,
+      "n_epochs": 4,
+      "gamma": 0.999,
+      "gae_lambda": 0.95,
+      "clip_range": 0.2,
+      "ent_coef": 0.01,
+      "vf_coef": 0.5,
+      "max_grad_norm": 0.5
+    },
+    "network": {
+      "context_dim": 256,
+      "candidate_dim": 64,
+      "value_hidden": 256,
+      "share_features_extractor": false
+    },
+    "run": {
+      "envs": null,
+      "device": "auto",
+      "pilot_steps": 100000,
+      "total_steps": 3000000,
+      "save_every": 100000,
+      "run_seeds": [
+        0
+      ]
+    },
+    "validation": {
+      "seeds_per_scenario": 100
+    },
+    "train_scenarios": [
+      "retreat",
+      "radiation",
+      "cqb"
+    ],
+    "test_scenarios": [
+      "cbrn",
+      "urban",
+      "fire"
+    ]
+  },
+  "run_seed": 0,
+  "steps": 400000,
+  "envs": 15,
+  "save_every": 50000,
+  "probe": true,
+  "train_boards": {
+    "retreat": 5000,
+    "radiation": 5000,
+    "cqb": 5000
+  },
+  "cpu_count": 16,
+  "machine": "Windows-11-10.0.26200-SP0",
+  "versions": {
+    "torch": "2.11.0+cu128",
+    "numpy": "2.5.4"
+  },
+  "init": {
+    "source": "outputs\\rl\\ppo_path_risk_seed0\\initial.zip",
+    "tensors": 80,
+    "already_equal": false,
+    "padded": []
+  },
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 4070 SUPER",
+  "seconds": 6322.6,
+  "done_steps": 403200,
+  "steps_per_second": 63.8
+}

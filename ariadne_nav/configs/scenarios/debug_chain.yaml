@@ -1,0 +1,61 @@
+# 다단계 지뢰판 (L1). 원이 세 번 줄어서 "다음의 다음"이 있는 판이다. H1을 보는 판이다.
+# 모든 수치는 실험용 가정값이다.
+
+mode: survival
+max_ticks: 36
+
+board:
+  size: 32
+  cell_m: 10.0
+
+terrain:
+  relief_m: 10.0
+  wavelength_m: 220.0
+  octaves: 2
+  persistence: 0.4
+  water_frac: 0.06
+  forest_frac: 0.14
+  forest_wavelength_m: 110.0
+  road_spacing_m: 0.0
+  height_norm_m: 10.0
+
+sight:
+  terrain_sight_m: 100.0
+  threat_detect_m: 10.0
+
+zone:
+  type: circle
+  initial_radius_frac: 0.46   # 14.7칸
+  radius_ratio: 0.62          # 14.7 → 9.1 → 5.7 → 3.5칸
+  stages: 3
+  wait_ticks: 6
+  shrink_ticks: 6
+  outside_damage: [20.0, 32.0, 48.0]
+
+hazards:
+  - name: mine
+    label: 지뢰
+    visibility: HIDDEN
+    shape: POINT
+    dynamics: STATIC
+    damage: INSTANT_DEATH
+    onset: PRESENT
+    severity: 5
+    count_per_km2: 250.0      # 32×32판(0.1024km²)에 26개
+    detect_radius_m: 10.0     # 맞닿은 칸
+    detect_prob: 0.3
+    spawn_clearance_m: 20.0
+    placement:
+      type: bands
+      bands: [3, 4]
+      approach_range: [0.2, 0.95]
+      angle_jitter_deg: 25.0
+      max_fill: 0.65
+    prior_map:
+      prior_prob: 0.8
+      map_error_rate: 0.4
+      shift_share: 0.5
+      shift_cells: 2
+    belief:
+      neighbor_boost: 0.25
+      neighbor_radius_m: 20.0

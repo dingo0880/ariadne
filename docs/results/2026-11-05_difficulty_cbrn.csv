@@ -1,0 +1,2 @@
+mine.count_per_km2,chemical.damage_per_tick,patrol.death_prob,attack_drone.death_prob,max_ticks,random_success,oracle_solvable,first_spawn_ok
+11.0,10.0,0.005,0.004,620,0.47,1.0,1.0

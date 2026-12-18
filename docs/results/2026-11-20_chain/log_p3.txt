@@ -1,0 +1,21 @@
+cbrn 80 decisions 66 rows 969 54s
+cbrn 81 decisions 27 rows 390 20s
+cbrn 82 decisions 54 rows 827 42s
+cbrn 83 decisions 54 rows 829 54s
+cbrn 84 decisions 54 rows 783 38s
+cbrn 85 decisions 7 rows 108 6s
+cbrn 86 decisions 33 rows 496 25s
+cbrn 87 decisions 50 rows 767 36s
+cbrn 88 decisions 39 rows 598 29s
+cbrn 89 decisions 64 rows 933 52s
+cbrn 90 decisions 31 rows 493 220s
+cbrn 91 decisions 47 rows 724 41s
+cbrn 92 decisions 63 rows 932 52s
+cbrn 93 decisions 73 rows 1118 68s
+cbrn 94 decisions 33 rows 496 29s
+cbrn 95 decisions 8 rows 125 9s
+cbrn 96 decisions 10 rows 146 11s
+cbrn 97 decisions 14 rows 208 12s
+cbrn 98 decisions 85 rows 1188 123s
+cbrn 99 decisions 34 rows 500 25s
+LANE3_DONE

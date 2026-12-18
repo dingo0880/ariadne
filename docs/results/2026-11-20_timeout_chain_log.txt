@@ -1,0 +1,10 @@
+11-20 14:02:43 === D 이어 돌리기 시작 ===
+11-20 14:02:43 시작 train_split_D_timeout_seed0: -m ariadne_nav.rl.train --config ppo_split_timeout --name split_D_timeout_seed0 --steps 400000 --save-every 50000 --probe --init-from outputs/rl/ppo_path_risk_seed0/initial.zip
+11-20 15:25:55 끝 train_split_D_timeout_seed0: EXIT 0, 83.2분
+11-20 15:25:55 시작 probs_ABCD: -m ariadne_nav.eval.step5_split probs
+11-20 15:26:15 끝 probs_ABCD: EXIT 0, 0.3분
+11-20 15:26:15 시작 eval_D: -m ariadne_nav.eval.step5_split eval --workers 8
+11-20 15:28:36 끝 eval_D: EXIT 0, 2.4분
+11-20 15:28:36 시작 summary_D: -m ariadne_nav.eval.step5_split summary
+11-20 15:28:40 끝 summary_D: EXIT 0, 0.1분
+11-20 15:28:40 === 모두 끝 ===

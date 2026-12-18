@@ -1,0 +1,205 @@
+25/300 판, 0.9분
+50/300 판, 1.3분
+75/300 판, 1.3분
+100/300 판, 1.3분
+125/300 판, 1.8분
+150/300 판, 2.4분
+175/300 판, 2.8분
+200/300 판, 3.2분
+225/300 판, 3.3분
+250/300 판, 3.3분
+275/300 판, 3.3분
+300/300 판, 3.3분
+재현 안 된 판 0개: []
+판 300개, 원래 평가와 같은 결과 300개
+
+## radiation (100판)
+감지된 판 47 / 100. 원래 결과별: DEAD_HAZARD 13/36, SUCCESS 16/46, TIMEOUT 18/18
+원래 시간 초과 판(감지됨) 18: 감지 시점 살 길 있음 18, 이미 막다른 상태 0, 감지 시점(판 시간 대비) 중앙값 0.13, 가 좁게 맴돎 15
+
+### 나 (2순위 한 번, 사용자 지시): 돌린 판 47, 다른 후보를 고른 판 47, 실제로 위치가 갈라진 판 21
+- 돌린 판 전체 (47판)
+  - 원래 DEAD_HAZARD 13판 → DEAD_HAZARD 13
+    - 감지 시점 살 길 있음 13판 → DEAD_HAZARD 13
+  - 원래 SUCCESS 16판 → SUCCESS 15, TIMEOUT 1
+    - 감지 시점 살 길 있음 16판 → SUCCESS 15, TIMEOUT 1
+  - 원래 TIMEOUT 18판 → DEAD_HAZARD 3, SUCCESS 1, TIMEOUT 14
+    - 감지 시점 살 길 있음 18판 → DEAD_HAZARD 3, SUCCESS 1, TIMEOUT 14
+  - 합: 성공 16 → 16, 사망 13 → 16, 시간 초과 18 → 15
+- 위치가 갈라진 판만 (21판)
+  - 원래 DEAD_HAZARD 4판 → DEAD_HAZARD 4
+    - 감지 시점 살 길 있음 4판 → DEAD_HAZARD 4
+  - 원래 SUCCESS 7판 → SUCCESS 6, TIMEOUT 1
+    - 감지 시점 살 길 있음 7판 → SUCCESS 6, TIMEOUT 1
+  - 원래 TIMEOUT 10판 → DEAD_HAZARD 3, SUCCESS 1, TIMEOUT 6
+    - 감지 시점 살 길 있음 10판 → DEAD_HAZARD 3, SUCCESS 1, TIMEOUT 6
+  - 합: 성공 7 → 7, 사망 4 → 7, 시간 초과 10 → 7
+- 원래 시간 초과 판: 다시 감지 14/18, 좁게 맴돎 가 15 → 11
+
+### 나′ (걷는 길이 다른 첫 후보 한 번, 탐색용 변형): 돌린 판 47, 다른 후보를 고른 판 44, 실제로 위치가 갈라진 판 42
+- 돌린 판 전체 (47판)
+  - 원래 DEAD_HAZARD 13판 → DEAD_HAZARD 12, TIMEOUT 1
+    - 감지 시점 살 길 있음 13판 → DEAD_HAZARD 12, TIMEOUT 1
+  - 원래 SUCCESS 16판 → DEAD_HAZARD 1, SUCCESS 14, TIMEOUT 1
+    - 감지 시점 살 길 있음 16판 → DEAD_HAZARD 1, SUCCESS 14, TIMEOUT 1
+  - 원래 TIMEOUT 18판 → DEAD_HAZARD 4, SUCCESS 4, TIMEOUT 10
+    - 감지 시점 살 길 있음 18판 → DEAD_HAZARD 4, SUCCESS 4, TIMEOUT 10
+  - 합: 성공 16 → 18, 사망 13 → 17, 시간 초과 18 → 12
+- 위치가 갈라진 판만 (42판)
+  - 원래 DEAD_HAZARD 13판 → DEAD_HAZARD 12, TIMEOUT 1
+    - 감지 시점 살 길 있음 13판 → DEAD_HAZARD 12, TIMEOUT 1
+  - 원래 SUCCESS 12판 → DEAD_HAZARD 1, SUCCESS 10, TIMEOUT 1
+    - 감지 시점 살 길 있음 12판 → DEAD_HAZARD 1, SUCCESS 10, TIMEOUT 1
+  - 원래 TIMEOUT 17판 → DEAD_HAZARD 4, SUCCESS 4, TIMEOUT 9
+    - 감지 시점 살 길 있음 17판 → DEAD_HAZARD 4, SUCCESS 4, TIMEOUT 9
+  - 합: 성공 12 → 14, 사망 13 → 17, 시간 초과 17 → 11
+- 원래 시간 초과 판: 다시 감지 14/18, 좁게 맴돎 가 15 → 8
+
+## retreat (100판)
+감지된 판 72 / 100. 원래 결과별: DEAD_INSTANT 15/25, DEAD_LETHAL 17/26, SUCCESS 35/44, TIMEOUT 5/5
+원래 시간 초과 판(감지됨) 5: 감지 시점 살 길 있음 5, 이미 막다른 상태 0, 감지 시점(판 시간 대비) 중앙값 0.14, 가 좁게 맴돎 0
+
+### 나 (2순위 한 번, 사용자 지시): 돌린 판 72, 다른 후보를 고른 판 72, 실제로 위치가 갈라진 판 26
+- 돌린 판 전체 (72판)
+  - 원래 DEAD_INSTANT 15판 → DEAD_INSTANT 11, DEAD_LETHAL 1, SUCCESS 3
+    - 감지 시점 살 길 있음 15판 → DEAD_INSTANT 11, DEAD_LETHAL 1, SUCCESS 3
+  - 원래 DEAD_LETHAL 17판 → DEAD_INSTANT 2, DEAD_LETHAL 12, SUCCESS 3
+    - 감지 시점 살 길 있음 17판 → DEAD_INSTANT 2, DEAD_LETHAL 12, SUCCESS 3
+  - 원래 SUCCESS 35판 → SUCCESS 35
+    - 감지 시점 살 길 있음 35판 → SUCCESS 35
+  - 원래 TIMEOUT 5판 → SUCCESS 1, TIMEOUT 4
+    - 감지 시점 살 길 있음 5판 → SUCCESS 1, TIMEOUT 4
+  - 합: 성공 35 → 42, 사망 32 → 26, 시간 초과 5 → 4
+- 위치가 갈라진 판만 (26판)
+  - 원래 DEAD_INSTANT 5판 → DEAD_INSTANT 1, DEAD_LETHAL 1, SUCCESS 3
+    - 감지 시점 살 길 있음 5판 → DEAD_INSTANT 1, DEAD_LETHAL 1, SUCCESS 3
+  - 원래 DEAD_LETHAL 9판 → DEAD_INSTANT 2, DEAD_LETHAL 4, SUCCESS 3
+    - 감지 시점 살 길 있음 9판 → DEAD_INSTANT 2, DEAD_LETHAL 4, SUCCESS 3
+  - 원래 SUCCESS 10판 → SUCCESS 10
+    - 감지 시점 살 길 있음 10판 → SUCCESS 10
+  - 원래 TIMEOUT 2판 → SUCCESS 1, TIMEOUT 1
+    - 감지 시점 살 길 있음 2판 → SUCCESS 1, TIMEOUT 1
+  - 합: 성공 10 → 17, 사망 14 → 8, 시간 초과 2 → 1
+- 원래 시간 초과 판: 다시 감지 5/5, 좁게 맴돎 가 0 → 0
+
+### 나′ (걷는 길이 다른 첫 후보 한 번, 탐색용 변형): 돌린 판 72, 다른 후보를 고른 판 70, 실제로 위치가 갈라진 판 38
+- 돌린 판 전체 (72판)
+  - 원래 DEAD_INSTANT 15판 → DEAD_INSTANT 11, DEAD_LETHAL 1, SUCCESS 3
+    - 감지 시점 살 길 있음 15판 → DEAD_INSTANT 11, DEAD_LETHAL 1, SUCCESS 3
+  - 원래 DEAD_LETHAL 17판 → DEAD_INSTANT 2, DEAD_LETHAL 11, SUCCESS 4
+    - 감지 시점 살 길 있음 17판 → DEAD_INSTANT 2, DEAD_LETHAL 11, SUCCESS 4
+  - 원래 SUCCESS 35판 → DEAD_LETHAL 1, SUCCESS 34
+    - 감지 시점 살 길 있음 35판 → DEAD_LETHAL 1, SUCCESS 34
+  - 원래 TIMEOUT 5판 → DEAD_LETHAL 1, SUCCESS 2, TIMEOUT 2
+    - 감지 시점 살 길 있음 5판 → DEAD_LETHAL 1, SUCCESS 2, TIMEOUT 2
+  - 합: 성공 35 → 43, 사망 32 → 27, 시간 초과 5 → 2
+- 위치가 갈라진 판만 (38판)
+  - 원래 DEAD_INSTANT 6판 → DEAD_INSTANT 2, DEAD_LETHAL 1, SUCCESS 3
+    - 감지 시점 살 길 있음 6판 → DEAD_INSTANT 2, DEAD_LETHAL 1, SUCCESS 3
+  - 원래 DEAD_LETHAL 11판 → DEAD_INSTANT 2, DEAD_LETHAL 5, SUCCESS 4
+    - 감지 시점 살 길 있음 11판 → DEAD_INSTANT 2, DEAD_LETHAL 5, SUCCESS 4
+  - 원래 SUCCESS 17판 → DEAD_LETHAL 1, SUCCESS 16
+    - 감지 시점 살 길 있음 17판 → DEAD_LETHAL 1, SUCCESS 16
+  - 원래 TIMEOUT 4판 → DEAD_LETHAL 1, SUCCESS 2, TIMEOUT 1
+    - 감지 시점 살 길 있음 4판 → DEAD_LETHAL 1, SUCCESS 2, TIMEOUT 1
+  - 합: 성공 17 → 25, 사망 17 → 12, 시간 초과 4 → 1
+- 원래 시간 초과 판: 다시 감지 4/5, 좁게 맴돎 가 0 → 0
+
+## cqb (100판)
+감지된 판 20 / 100. 원래 결과별: DEAD_LETHAL 7/46, SUCCESS 9/50, TIMEOUT 4/4
+원래 시간 초과 판(감지됨) 4: 감지 시점 살 길 있음 4, 이미 막다른 상태 0, 감지 시점(판 시간 대비) 중앙값 0.19, 가 좁게 맴돎 2
+
+### 나 (2순위 한 번, 사용자 지시): 돌린 판 19, 다른 후보를 고른 판 19, 실제로 위치가 갈라진 판 4
+- 돌린 판 전체 (19판)
+  - 원래 DEAD_LETHAL 6판 → DEAD_LETHAL 6
+    - 감지 시점 살 길 있음 6판 → DEAD_LETHAL 6
+  - 원래 SUCCESS 9판 → SUCCESS 9
+    - 감지 시점 살 길 있음 9판 → SUCCESS 9
+  - 원래 TIMEOUT 4판 → TIMEOUT 4
+    - 감지 시점 살 길 있음 4판 → TIMEOUT 4
+  - 합: 성공 9 → 9, 사망 6 → 6, 시간 초과 4 → 4
+- 위치가 갈라진 판만 (4판)
+  - 원래 DEAD_LETHAL 1판 → DEAD_LETHAL 1
+    - 감지 시점 살 길 있음 1판 → DEAD_LETHAL 1
+  - 원래 SUCCESS 3판 → SUCCESS 3
+    - 감지 시점 살 길 있음 3판 → SUCCESS 3
+  - 합: 성공 3 → 3, 사망 1 → 1, 시간 초과 0 → 0
+- 원래 시간 초과 판: 다시 감지 4/4, 좁게 맴돎 가 2 → 2
+
+### 나′ (걷는 길이 다른 첫 후보 한 번, 탐색용 변형): 돌린 판 20, 다른 후보를 고른 판 13, 실제로 위치가 갈라진 판 11
+- 돌린 판 전체 (20판)
+  - 원래 DEAD_LETHAL 7판 → DEAD_LETHAL 5, SUCCESS 2
+    - 감지 시점 살 길 있음 7판 → DEAD_LETHAL 5, SUCCESS 2
+  - 원래 SUCCESS 9판 → SUCCESS 9
+    - 감지 시점 살 길 있음 9판 → SUCCESS 9
+  - 원래 TIMEOUT 4판 → SUCCESS 2, TIMEOUT 2
+    - 감지 시점 살 길 있음 4판 → SUCCESS 2, TIMEOUT 2
+  - 합: 성공 9 → 13, 사망 7 → 5, 시간 초과 4 → 2
+- 위치가 갈라진 판만 (11판)
+  - 원래 DEAD_LETHAL 5판 → DEAD_LETHAL 3, SUCCESS 2
+    - 감지 시점 살 길 있음 5판 → DEAD_LETHAL 3, SUCCESS 2
+  - 원래 SUCCESS 3판 → SUCCESS 3
+    - 감지 시점 살 길 있음 3판 → SUCCESS 3
+  - 원래 TIMEOUT 3판 → SUCCESS 2, TIMEOUT 1
+    - 감지 시점 살 길 있음 3판 → SUCCESS 2, TIMEOUT 1
+  - 합: 성공 3 → 7, 사망 5 → 3, 시간 초과 3 → 1
+- 원래 시간 초과 판: 다시 감지 1/4, 좁게 맴돎 가 2 → 0
+
+## all (300판)
+감지된 판 139 / 300. 원래 결과별: DEAD_HAZARD 13/36, DEAD_INSTANT 15/25, DEAD_LETHAL 24/72, SUCCESS 60/140, TIMEOUT 27/27
+원래 시간 초과 판(감지됨) 27: 감지 시점 살 길 있음 27, 이미 막다른 상태 0, 감지 시점(판 시간 대비) 중앙값 0.14, 가 좁게 맴돎 17
+
+### 나 (2순위 한 번, 사용자 지시): 돌린 판 138, 다른 후보를 고른 판 138, 실제로 위치가 갈라진 판 51
+- 돌린 판 전체 (138판)
+  - 원래 DEAD_HAZARD 13판 → DEAD_HAZARD 13
+    - 감지 시점 살 길 있음 13판 → DEAD_HAZARD 13
+  - 원래 DEAD_INSTANT 15판 → DEAD_INSTANT 11, DEAD_LETHAL 1, SUCCESS 3
+    - 감지 시점 살 길 있음 15판 → DEAD_INSTANT 11, DEAD_LETHAL 1, SUCCESS 3
+  - 원래 DEAD_LETHAL 23판 → DEAD_INSTANT 2, DEAD_LETHAL 18, SUCCESS 3
+    - 감지 시점 살 길 있음 23판 → DEAD_INSTANT 2, DEAD_LETHAL 18, SUCCESS 3
+  - 원래 SUCCESS 60판 → SUCCESS 59, TIMEOUT 1
+    - 감지 시점 살 길 있음 60판 → SUCCESS 59, TIMEOUT 1
+  - 원래 TIMEOUT 27판 → DEAD_HAZARD 3, SUCCESS 2, TIMEOUT 22
+    - 감지 시점 살 길 있음 27판 → DEAD_HAZARD 3, SUCCESS 2, TIMEOUT 22
+  - 합: 성공 60 → 67, 사망 51 → 48, 시간 초과 27 → 23
+- 위치가 갈라진 판만 (51판)
+  - 원래 DEAD_HAZARD 4판 → DEAD_HAZARD 4
+    - 감지 시점 살 길 있음 4판 → DEAD_HAZARD 4
+  - 원래 DEAD_INSTANT 5판 → DEAD_INSTANT 1, DEAD_LETHAL 1, SUCCESS 3
+    - 감지 시점 살 길 있음 5판 → DEAD_INSTANT 1, DEAD_LETHAL 1, SUCCESS 3
+  - 원래 DEAD_LETHAL 10판 → DEAD_INSTANT 2, DEAD_LETHAL 5, SUCCESS 3
+    - 감지 시점 살 길 있음 10판 → DEAD_INSTANT 2, DEAD_LETHAL 5, SUCCESS 3
+  - 원래 SUCCESS 20판 → SUCCESS 19, TIMEOUT 1
+    - 감지 시점 살 길 있음 20판 → SUCCESS 19, TIMEOUT 1
+  - 원래 TIMEOUT 12판 → DEAD_HAZARD 3, SUCCESS 2, TIMEOUT 7
+    - 감지 시점 살 길 있음 12판 → DEAD_HAZARD 3, SUCCESS 2, TIMEOUT 7
+  - 합: 성공 20 → 27, 사망 19 → 16, 시간 초과 12 → 8
+- 원래 시간 초과 판: 다시 감지 23/27, 좁게 맴돎 가 17 → 13
+
+### 나′ (걷는 길이 다른 첫 후보 한 번, 탐색용 변형): 돌린 판 139, 다른 후보를 고른 판 127, 실제로 위치가 갈라진 판 91
+- 돌린 판 전체 (139판)
+  - 원래 DEAD_HAZARD 13판 → DEAD_HAZARD 12, TIMEOUT 1
+    - 감지 시점 살 길 있음 13판 → DEAD_HAZARD 12, TIMEOUT 1
+  - 원래 DEAD_INSTANT 15판 → DEAD_INSTANT 11, DEAD_LETHAL 1, SUCCESS 3
+    - 감지 시점 살 길 있음 15판 → DEAD_INSTANT 11, DEAD_LETHAL 1, SUCCESS 3
+  - 원래 DEAD_LETHAL 24판 → DEAD_INSTANT 2, DEAD_LETHAL 16, SUCCESS 6
+    - 감지 시점 살 길 있음 24판 → DEAD_INSTANT 2, DEAD_LETHAL 16, SUCCESS 6
+  - 원래 SUCCESS 60판 → DEAD_HAZARD 1, DEAD_LETHAL 1, SUCCESS 57, TIMEOUT 1
+    - 감지 시점 살 길 있음 60판 → DEAD_HAZARD 1, DEAD_LETHAL 1, SUCCESS 57, TIMEOUT 1
+  - 원래 TIMEOUT 27판 → DEAD_HAZARD 4, DEAD_LETHAL 1, SUCCESS 8, TIMEOUT 14
+    - 감지 시점 살 길 있음 27판 → DEAD_HAZARD 4, DEAD_LETHAL 1, SUCCESS 8, TIMEOUT 14
+  - 합: 성공 60 → 74, 사망 52 → 49, 시간 초과 27 → 16
+- 위치가 갈라진 판만 (91판)
+  - 원래 DEAD_HAZARD 13판 → DEAD_HAZARD 12, TIMEOUT 1
+    - 감지 시점 살 길 있음 13판 → DEAD_HAZARD 12, TIMEOUT 1
+  - 원래 DEAD_INSTANT 6판 → DEAD_INSTANT 2, DEAD_LETHAL 1, SUCCESS 3
+    - 감지 시점 살 길 있음 6판 → DEAD_INSTANT 2, DEAD_LETHAL 1, SUCCESS 3
+  - 원래 DEAD_LETHAL 16판 → DEAD_INSTANT 2, DEAD_LETHAL 8, SUCCESS 6
+    - 감지 시점 살 길 있음 16판 → DEAD_INSTANT 2, DEAD_LETHAL 8, SUCCESS 6
+  - 원래 SUCCESS 32판 → DEAD_HAZARD 1, DEAD_LETHAL 1, SUCCESS 29, TIMEOUT 1
+    - 감지 시점 살 길 있음 32판 → DEAD_HAZARD 1, DEAD_LETHAL 1, SUCCESS 29, TIMEOUT 1
+  - 원래 TIMEOUT 24판 → DEAD_HAZARD 4, DEAD_LETHAL 1, SUCCESS 8, TIMEOUT 11
+    - 감지 시점 살 길 있음 24판 → DEAD_HAZARD 4, DEAD_LETHAL 1, SUCCESS 8, TIMEOUT 11
+  - 합: 성공 32 → 46, 사망 35 → 32, 시간 초과 24 → 13
+- 원래 시간 초과 판: 다시 감지 19/27, 좁게 맴돎 가 17 → 8
+EXIT 0

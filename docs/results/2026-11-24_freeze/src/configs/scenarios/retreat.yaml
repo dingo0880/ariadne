@@ -1,0 +1,191 @@
+# 후퇴/전진. 목표형, 야외 1칸 10m. 전선에서 아군 방어선(판 가장자리)까지 간다.
+# 추격 적은 반응형이라 Step 5 이후로 미룬다 (CLAUDE.md 6장).
+# 모든 수치는 실험용 가정값이다. 난이도는 무작위와 신만 보고 맞춘다.
+
+mode: goal
+max_ticks: 560
+
+board:
+  size: 256
+  cell_m: 10.0
+  tick_s: 5.0        # 길 위에서 틱당 1칸이면 초속 2m
+
+terrain:
+  relief_m: 60.0
+  wavelength_m: 900.0
+  octaves: 3
+  persistence: 0.45
+  water_frac: 0.08
+  forest_frac: 0.22
+  forest_wavelength_m: 450.0
+  road_spacing_m: 900.0
+  height_norm_m: 60.0
+
+sight:
+  terrain_sight_m: 200.0
+  threat_detect_m: 40.0
+
+zone:
+  type: none
+
+goal:
+  edge_margin_m: 200.0
+
+spawn:
+  min_goal_distance_m: 1000.0
+  max_goal_distance_m: 1400.0
+  hazard_clearance_m: 60.0
+  require_solvable: true
+  max_tries: 30
+  max_rerolls: 5
+
+action:
+  reach_m: 320.0        # 후보를 찾는 반경
+
+escape:
+  hop_ticks: 48         # 후보 반경을 풀밭 비용으로 가는 시간
+
+score_map:
+  samples: 60
+  rounds: 3
+  keep_out_m: 200.0
+
+hazards:
+  - name: mine
+    label: 지뢰
+    visibility: HIDDEN
+    shape: POINT
+    dynamics: STATIC
+    damage: INSTANT_DEATH
+    onset: PRESENT
+    severity: 5
+    count_per_km2: 22.0
+    detect_radius_m: 10.0     # 맞닿은 칸
+    detect_prob: 0.3
+    placement:
+      type: chokepoint_bands
+      bands: [6, 8]
+      band_length_m: 300.0
+      min_gap_m: 150.0
+      score_share: 0.8
+      angle_jitter_deg: 20.0
+      max_fill: 0.8
+      samples: 60
+      rounds: 3
+      keep_out_m: 200.0
+    prior_map:
+      prior_prob: 0.8
+      map_error_rate: 0.4
+      shift_share: 0.5
+      shift_cells: 2
+    belief:
+      neighbor_boost: 0.25
+      neighbor_radius_m: 20.0
+
+  - name: ambush
+    label: 매복 적
+    visibility: HIDDEN
+    shape: POINT
+    dynamics: STATIC
+    damage: LETHAL_PROB
+    onset: PRESENT
+    severity: 4
+    profile: MID
+    range_m: 120.0
+    death_prob: 0.03
+    count_per_km2: 1.5
+    detect_radius_m: 40.0
+    detect_prob: 0.5
+    hint: {radius_m: 200.0, prob: 0.15, noise_m: 40.0, blob_m: 40.0, value: 0.45}
+    placement:
+      type: score
+      weights: {choke: 0.5, forest_edge: 0.3, cover: 0.2}
+      score_share: 0.8
+      min_gap_m: 150.0
+      keep_out_m: 200.0
+
+  - name: patrol
+    label: 숨은 적
+    visibility: HIDDEN
+    shape: POINT
+    dynamics: MOVE
+    damage: LETHAL_PROB
+    onset: PRESENT
+    severity: 4
+    profile: CLOSE
+    range_m: 60.0
+    speed_mps: 1.4            # 길 위 에이전트 속도의 0.7배
+    death_prob: 0.08
+    count_per_km2: 3.0
+    detect_radius_m: 40.0
+    detect_prob: 0.5
+    track_decay: 0.92
+    hint: {radius_m: 150.0, prob: 0.2, noise_m: 30.0, blob_m: 30.0, value: 0.4}
+    placement:
+      type: score
+      weights: {cover: 0.5, forest_edge: 0.5}
+      score_share: 0.8
+      min_gap_m: 200.0
+      keep_out_m: 200.0
+
+  - name: watch
+    label: 감시 구역
+    visibility: HIDDEN
+    shape: FIELD
+    dynamics: STATIC
+    damage: MODIFIER
+    onset: PRESENT
+    severity: 3
+    range_m: 250.0
+    sources_per_km2: 1.0
+    min_sources: 1
+    patch_radius_m: 250.0
+    detect_radius_m: 40.0
+    measure_noise: 0.02
+    placement:
+      type: score
+      weights: {high_ground: 0.5, open_view: 0.5}
+      score_share: 0.8
+      min_gap_m: 400.0
+
+  - name: shelling
+    label: 포격
+    visibility: HIDDEN
+    shape: FIELD
+    dynamics: STATIC
+    damage: LETHAL_PROB
+    onset: TRIGGERED
+    severity: 4
+    range_m: 250.0           # 감시 구역 안만 맞는다
+    watch: watch
+    death_prob: 0.01
+
+  - name: recon_drone
+    label: 정찰 드론
+    visibility: NEAR
+    shape: POINT
+    dynamics: MOVE
+    damage: MODIFIER
+    onset: PRESENT
+    severity: 3
+    viewer_height: AIR
+    range_m: 100.0
+    speed_mps: 10.0           # 쫓아오지 않으므로 적 속도 상한을 적용하지 않는다
+    count_per_km2: 1.0
+    detect_radius_m: 200.0
+    detect_prob: 0.5
+    track_decay: 0.8
+
+  - name: attack_drone
+    label: 공격 드론
+    visibility: HIDDEN
+    shape: POINT
+    dynamics: MOVE
+    damage: LETHAL_PROB
+    onset: TRIGGERED
+    severity: 4
+    viewer_height: AIR
+    range_m: 100.0           # 정찰 드론 시야 안만 공격한다
+    speed_mps: 10.0
+    spotter: recon_drone
+    death_prob: 0.01

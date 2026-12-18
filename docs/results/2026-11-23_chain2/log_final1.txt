@@ -1,0 +1,9 @@
+cbrn greedy 940000 48 / 100 572s
+cbrn greedy 940100 50 / 100 630s
+cbrn escape_v2_k1 940000 44 / 100 788s
+cbrn escape_v2_k1 940100 62 / 100 818s
+cbrn escape_v4 940000 63 / 100 1134s
+cbrn escape_v4 940100 60 / 100 1087s
+cbrn chain_d0 940000 57 / 100 634s
+cbrn chain_d0 940100 61 / 100 612s
+cbrn chain_d1 940000 54 / 100 769s

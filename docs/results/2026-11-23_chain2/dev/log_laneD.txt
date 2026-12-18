@@ -1,0 +1,26 @@
+cqb greedy 31 / 50 8s
+cqb escape_v2_k1 26 / 50 10s
+cqb escape_v3_fs0.75 28 / 50 11s
+cqb chain_d0_h0 28 / 50 9s
+cqb chain_d1_h0 30 / 50 8s
+fire greedy 25 / 50 34s
+fire escape_v2_k1 25 / 50 36s
+fire escape_v3_fs0.75 25 / 50 34s
+fire chain_d0_h0 27 / 50 37s
+fire chain_d1_h0 25 / 50 36s
+radiation greedy 28 / 50 120s
+radiation escape_v2_k1 31 / 50 177s
+radiation escape_v3_fs0.75 26 / 50 238s
+radiation chain_d0_h0 41 / 50 146s
+radiation chain_d1_h0 40 / 50 175s
+urban greedy 24 / 50 104s
+urban escape_v2_k1 32 / 50 181s
+urban escape_v3_fs0.75 23 / 50 204s
+urban chain_d0_h0 28 / 50 126s
+urban chain_d1_h0 30 / 50 163s
+retreat greedy 21 / 50 147s
+retreat escape_v2_k1 25 / 50 269s
+retreat escape_v3_fs0.75 22 / 50 300s
+retreat chain_d0_h0 21 / 50 140s
+retreat chain_d1_h0 19 / 50 172s
+LANE_DONE

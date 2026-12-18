@@ -1,0 +1,116 @@
+# 건물 통과 (CQB). 목표형, 건물 층 1칸 1m, 층당 32×32, 2~3층. 마당에서 출발해 문으로 들어가 맨 위층의 방까지 간다.
+# 집 모양이다 (11/7 사용자 요청: Door Kickers 같은 탑뷰 실내). 방끼리 문으로 이어지고, 가구와 창문이 있고, 적은 부채꼴만 본다.
+# 계획서의 위험은 문·벽·모퉁이 뒤 숨은 적뿐이다. 에이전트는 피하기만 하고 공격하지 않는다.
+# 모든 수치는 실험용 가정값이다. 난이도는 무작위와 신만 보고 맞춘다.
+
+mode: goal
+max_ticks: 240
+
+board:
+  generator: building
+  cell_m: 1.0
+  tick_s: 1.0
+
+building:
+  style: house
+  floor_m: 32.0            # 마당 포함. 집은 26×26m
+  yard_m: 3.0
+  floors: [2, 3]
+  floor_height_m: 3.0
+  corridor_m: 2.0          # 현관 복도
+  corridor_cuts: 1
+  block_m: [8, 20]
+  room_m: [3, 8]
+  second_door_share: 0.3
+  room_door_share: 0.5     # 맞닿은 방끼리 문을 더 낼 확률
+  stairs: 2                # 앞·뒤 계단. 층 사이에서도 길을 고를 수 있게 (11/7 사용자 결정)
+  stair_m: 2.0
+  exits: [1, 2]
+  window_share: 0.25       # 바깥벽 중 창문 비율
+  furniture_per_m2: 0.12   # 가구를 놓아 보는 횟수 (방 넓이당)
+  tall_furniture_share: 0.3
+
+terrain:
+  height_norm_m: 30.0
+
+sight:
+  terrain_sight_m: 20.0
+  threat_detect_m: 6.0
+
+zone:
+  type: none
+
+goal:
+  kind: top_room
+  far_share: 0.5           # 출입문에서 먼 쪽 절반의 방
+
+spawn:
+  start: yard
+  hazard_clearance_m: 3.0
+  require_solvable: true
+  max_tries: 30
+  max_rerolls: 5
+
+action:
+  reach_m: 12.0
+
+escape:
+  hop_ticks: 16
+
+score_map:
+  samples: 60
+  rounds: 3
+  keep_out_m: 3.0
+
+hazards:
+  - name: room_enemy
+    label: 방 안 적
+    visibility: HIDDEN
+    shape: POINT
+    dynamics: STATIC
+    damage: LETHAL_PROB
+    onset: PRESENT
+    severity: 4
+    profile: CLOSE            # 건물 안이라 사거리 1.5배
+    range_m: 8.0
+    fov_deg: 100.0            # 보는 방향의 부채꼴. 고정된 적은 가장 가까운 문을 본다
+    shield: 0.3               # 낮은 가구·창문 너머는 맞힐 확률 30%
+    conceal: 0.3              # 낮은 가구·창문 뒤의 적은 발견 확률 30%
+    death_prob: 0.1
+    count: 10
+    detect_radius_m: 6.0
+    detect_prob: 0.5
+    hint: {radius_m: 10.0, prob: 0.15, noise_m: 2.0, blob_m: 2.0, value: 0.45}
+    placement:
+      type: score
+      weights: {room: 0.6, corner: 0.2, near_door: 0.2}
+      score_share: 0.8
+      min_gap_m: 5.0
+      keep_out_m: 3.0
+
+  - name: patrol
+    label: 순찰 적
+    visibility: HIDDEN
+    shape: POINT
+    dynamics: MOVE
+    damage: LETHAL_PROB
+    onset: PRESENT
+    severity: 4
+    profile: CLOSE
+    range_m: 8.0
+    fov_deg: 100.0            # 걷는 방향을 본다
+    shield: 0.3
+    conceal: 0.3
+    speed_mps: 0.7            # 에이전트 속도의 0.7배
+    death_prob: 0.05
+    count: 3
+    detect_radius_m: 6.0
+    detect_prob: 0.5
+    track_decay: 0.9
+    hint: {radius_m: 10.0, prob: 0.2, noise_m: 2.0, blob_m: 2.0, value: 0.4}
+    placement:
+      type: score
+      weights: {corridor: 1.0}
+      score_share: 0.8
+      min_gap_m: 8.0
+      keep_out_m: 3.0

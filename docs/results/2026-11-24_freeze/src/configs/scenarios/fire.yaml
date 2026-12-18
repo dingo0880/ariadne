@@ -1,0 +1,165 @@
+# 건물 화재. 목표형, 건물 층 1칸 1m, 층당 32×32, 3~5층. 위층 방에서 1층 출입문까지 대피한다.
+# 모든 수치는 실험용 가정값이다. 난이도는 무작위와 신만 보고 맞춘다.
+
+mode: goal
+max_ticks: 300
+# 불이 난 뒤 이만큼 지나서 대피를 시작한다
+hazard_warmup_ticks: 100
+
+board:
+  generator: building
+  cell_m: 1.0
+  tick_s: 1.0        # 틱당 1칸이면 초속 1m. 실내에서 조심해서 걷는 속도
+
+building:
+  floor_m: 32.0
+  floors: [3, 5]
+  floor_height_m: 3.0
+  corridor_m: 2.0
+  corridor_cuts: 2         # 복도를 내는 칼질 깊이
+  block_m: [7, 14]         # 복도로 나뉜 구획 크기
+  room_m: [3, 7]           # 방 크기
+  second_door_share: 0.3   # 문을 두 개 내는 방의 비율
+  stairs: 2
+  stair_m: 2.0
+  exits: [1, 2]
+
+terrain:
+  height_norm_m: 30.0
+
+sight:
+  terrain_sight_m: 20.0
+  threat_detect_m: 6.0
+
+zone:
+  type: none
+
+goal:
+  kind: exit               # 1층 출입문 중 하나
+
+spawn:
+  start: rooms
+  start_floor_min: 1       # 2층 이상
+  hazard_clearance_m: 4.0
+  require_solvable: true
+  max_tries: 30
+  max_rerolls: 5
+
+action:
+  reach_m: 12.0
+
+escape:
+  hop_ticks: 16
+
+score_map:
+  samples: 60
+  rounds: 3
+  keep_out_m: 4.0
+
+hazards:
+  - name: fire
+    label: 불
+    color: "#C8201F"
+    visibility: VISIBLE
+    shape: FIELD
+    dynamics: SPREAD
+    damage: CUMULATIVE
+    onset: PRESENT
+    severity: 4
+    damage_per_tick: 25.0
+    sources: 3
+    placement:
+      type: score
+      weights: {room: 0.5, corridor: 0.5}
+      score_share: 1.0
+      min_gap_m: 10.0
+      keep_out_m: 6.0
+    burn:
+      fuel: {floor: 1.0, door: 0.8, stairs: 0.4}
+      ignite: 0.12          # 타는 옆 칸 하나가 이 칸에 붙을 확률 (연료 1일 때)
+      grow: 0.1
+      start: 0.3
+      burn_ticks: 60
+      fade: 0.05
+      stair_up: 0.15        # 계단 아래층이 타면 위층 계단에 붙을 확률
+      stair_down: 0.02
+
+  - name: smoke
+    label: 연기
+    color: "#3B3530"
+    visibility: VISIBLE
+    shape: FIELD
+    dynamics: SPREAD
+    damage: CUMULATIVE
+    onset: PRESENT
+    severity: 2
+    damage_per_tick: 3.0
+    fed_by: fire
+    sight_loss: 0.8          # 서 있는 칸의 농도 1이면 시야 80% 감소
+    sight_min: 0.2
+    placement: {type: none}
+    spread:
+      rate: 0.4
+      decay: 0.01
+      wind_bias: 0.0
+      emit: 0.1
+      stair_up: 0.3
+      stair_down: 0.02
+
+  - name: toxic_gas
+    label: 유독가스
+    visibility: HIDDEN
+    shape: FIELD
+    dynamics: SPREAD
+    damage: CUMULATIVE
+    onset: PRESENT
+    severity: 3
+    damage_per_tick: 8.0
+    sources: 1
+    detect_radius_m: 2.0
+    measure_noise: 0.02
+    placement:
+      type: score
+      weights: {room: 1.0}
+      score_share: 1.0
+      keep_out_m: 6.0
+    spread:
+      rate: 0.3
+      decay: 0.003
+      wind_bias: 0.0
+      source_strength: 1.0
+      source_ticks: 200
+      stair_up: 0.0
+      stair_down: 0.2       # 공기보다 무거워 아래층으로 내려간다
+
+  - name: collapse
+    label: 붕괴
+    visibility: HIDDEN
+    shape: POINT
+    dynamics: STATIC
+    damage: LETHAL_PROB
+    onset: TRIGGERED
+    severity: 4
+    range_m: 2.0
+    count: 6
+    heat_from: fire
+    heat_to_collapse: 20.0   # 그 자리의 불 세기를 틱마다 더한 값
+    duration_ticks: 3
+    placement:
+      type: score
+      weights: {room: 0.5, corridor: 0.5}
+      score_share: 1.0
+      min_gap_m: 6.0
+      keep_out_m: 4.0
+
+  - name: locked_door
+    label: 잠긴 문
+    visibility: NEAR
+    shape: POINT
+    dynamics: STATIC
+    damage: BLOCK
+    onset: PRESENT
+    severity: 1
+    count: 12
+    detect_radius_m: 2.0
+    placement: {type: doors}

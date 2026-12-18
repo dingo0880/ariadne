@@ -1,0 +1,12 @@
+{
+ "method": "ppo@B3m_s0_553185_det",
+ "steps": 553185,
+ "point": "ppo_553185_steps",
+ "model": "C:\\Users\\kangingu\\Desktop\\ariadne\\outputs\\rl\\split_B_3m_seed0\\checkpoints\\ppo_553185_steps.zip",
+ "성공": 158,
+ "사망": 110,
+ "시간 초과": 32,
+ "boards": 300,
+ "copied_to": "C:\\Users\\kangingu\\Desktop\\ariadne\\outputs\\rl\\split_B_3m_seed0\\best.zip",
+ "rule": "혼합 검증 판 300판 성공 최다, 같으면 사망 최소, 그다음 판단 수 최소 (PROGRESS.md 11/27)"
+}
